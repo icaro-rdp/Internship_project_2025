@@ -202,18 +202,18 @@ Empirical results computed on the held-out 273-image test set across all 10 inde
 
 ### 7.2 Stacking Model Weights & Architecture Synergy
 
-The learned Level-1 Ridge regression meta-learners ($\alpha = 1.0$) fitted strictly on the disjoint validation partitions $\text{val}_k$ ($N = 136$) across all 10 variants demonstrate that all 7 architectures contribute positive, complementary information:
+The learned Level-1 Ridge regression meta-learners ($\alpha = 1.0$) fitted strictly on the disjoint validation partitions $\text{val}_k$ ($N = 136$) across all 10 variants demonstrate that all 7 architectures have positive mean weights, confirming complementary information:
 
 | Architecture | Paradigm | Mean Weight | Std Weight | Relative Importance |
 | :--- | :--- | :---: | :---: | :---: |
-| `clip_vit_b16` | Multimodal Vision-Language Transformer | **$+0.3929$** | $0.0526$ | $38.5\%$ |
-| `barlowtwins` | Self-Supervised Contrastive ResNet-50 | **$+0.2115$** | $0.0384$ | $20.7\%$ |
-| `densenet161` | Supervised Dense CNN ($300\times 300$) | **$+0.1683$** | $0.0360$ | $16.5\%$ |
-| `vgg19` | Supervised Deep CNN | **$+0.0829$** | $0.0275$ | $8.1\%$ |
-| `efficientnetb3` | Compound Scaled CNN | **$+0.0739$** | $0.0312$ | $7.2\%$ |
-| `resnet152` | Supervised Residual CNN | **$+0.0595$** | $0.0304$ | $5.8\%$ |
-| `vgg16` | Supervised CNN | **$+0.0308$** | $0.0251$ | $3.0\%$ |
-| **Intercept** | — | **$-0.1671$** | $0.3421$ | — |
+| `clip_vit_b16` | Multimodal Vision-Language Transformer | **$+0.3929$** | $0.0580$ | $38.5\%$ |
+| `barlowtwins` | Self-Supervised Contrastive ResNet-50 | **$+0.2115$** | $0.0422$ | $20.7\%$ |
+| `densenet161` | Supervised Dense CNN ($300\times 300$) | **$+0.1683$** | $0.0639$ | $16.5\%$ |
+| `vgg19` | Supervised Deep CNN | **$+0.0829$** | $0.1011$ | $8.1\%$ |
+| `efficientnetb3` | Compound Scaled CNN | **$+0.0739$** | $0.0542$ | $7.2\%$ |
+| `resnet152` | Supervised Residual CNN | **$+0.0595$** | $0.0506$ | $5.8\%$ |
+| `vgg16` | Supervised CNN | **$+0.0308$** | $0.1049$ | $3.0\%$ |
+| **Intercept** | — | **$-0.1671$** | $2.2141$ | — |
 
 ### 7.3 Heatmap Consistency Across Independent Runs
 

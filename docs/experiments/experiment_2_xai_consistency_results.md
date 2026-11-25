@@ -26,8 +26,8 @@ This report documents the complete empirical results of **Experiment 2** across 
   - Only architecturally homologous pairs exhibit moderate prototype alignment: **`vgg16` vs. `vgg19`** ($r = 0.6050$ in Grad-CAM, $0.4264$ in MPM, $0.4044$ in LIME) and **`barlowtwins` vs. `resnet152`** ($r = 0.5566$ in Grad-CAM, both sharing a ResNet bottleneck topology).
 - **Method-Dependence of Post-Hoc Explanations (Reviewer 1 Major Comment 5 / Issue #8):**
   - Comparing attribution methods *within the same model variant* (`cross_methods_pairs`) yields low-to-moderate spatial correlations (`mpm_vs_lime`: $r = 0.1342$ to $0.2759$; `gradcam_vs_mpm`: $r = -0.0866$ to $+0.3433$; `gradcam_vs_lime`: $r = -0.0144$ to $+0.1477$).
-- **Independence from Stimulus Score and Prediction Error:**
-  - Per-image within-architecture attribution consistency is near-orthogonal to both ground-truth human authenticity ratings ($|r| \le 0.14$) and model prediction error MAE ($|r| \le 0.15$), confirming that explanation stability is an intrinsic property of the backbone-readout mapping rather than an artifact of stimulus difficulty.
+- **Association with Authenticity Ratings vs. Independence from Prediction Error:**
+  - Index-aligned per-image consistency correlates significantly with human Authenticity MOS in several architectures (**11/42** BH-FDR survivors at $q < 0.05$, up to $r = +0.35^*$ for `clip_vit_b16` LIME; `barlowtwins` flips sign between Grad-CAM $+0.23^*$ and MPM $-0.20^*$), while remaining independent of prediction error MAE (**0/42** BH-FDR survivors, $\min q = 0.139$).
 
 ---
 
@@ -194,31 +194,31 @@ To separate **architectural divergence** from **explainability method sensitivit
 
 ### 6.1 Correlation Between Per-Image Within-Architecture Consistency and Human Authenticity MOS (Updates Table 6 `tab:consistency_human`)
 
-Pearson correlation $r$ ($p$-value) across the $N = 273$ held-out test stimuli between each image's mean within-architecture attribution consistency and its ground-truth human Authenticity rating:
+Pearson correlation $r$ across the $N = 273$ index-aligned held-out test stimuli (`test_samples_manifest.json`) between each image's mean within-architecture attribution consistency and its ground-truth human Authenticity rating (**bold**: $p < .05$ uncorrected; `*`: BH-FDR $q < .05$ across the 42 tests, 11/42 survivors):
 
 | Architecture | Grad-CAM ($r$) | Grad-CAM (IoU@15%) | MPM ($r$) | MPM (IoU@15%) | LIME ($r$) | LIME (IoU@15%) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`vgg16`** | $-0.0341$ ($p=0.57$) | $-0.0452$ ($p=0.46$) | $+0.0456$ ($p=0.45$) | $+0.0390$ ($p=0.52$) | $+0.1161$ ($p=0.06$) | $+0.0005$ ($p=0.99$) |
-| **`vgg19`** | $+0.0301$ ($p=0.62$) | $+0.0078$ ($p=0.90$) | $+0.0728$ ($p=0.23$) | $+0.0899$ ($p=0.14$) | $+0.0720$ ($p=0.24$) | $-0.0568$ ($p=0.35$) |
-| **`resnet152`** | $-0.0469$ ($p=0.44$) | $-0.0080$ ($p=0.90$) | $-0.0041$ ($p=0.95$) | $-0.0268$ ($p=0.66$) | $+0.1156$ ($p=0.06$) | $+0.0464$ ($p=0.45$) |
-| **`densenet161`** | $-0.0102$ ($p=0.87$) | $+0.0299$ ($p=0.62$) | $+0.0495$ ($p=0.42$) | $+0.0402$ ($p=0.51$) | $+0.0135$ ($p=0.82$) | $-0.0461$ ($p=0.45$) |
-| **`efficientnetb3`** | $-0.0650$ ($p=0.28$) | $-0.0492$ ($p=0.42$) | $+0.1382$ ($p=0.02$) | $+0.1021$ ($p=0.09$) | $+0.0587$ ($p=0.33$) | $+0.0270$ ($p=0.66$) |
-| **`barlowtwins`** | $-0.1044$ ($p=0.09$) | $-0.0279$ ($p=0.65$) | $+0.0228$ ($p=0.71$) | $+0.0028$ ($p=0.96$) | $+0.0065$ ($p=0.92$) | $+0.0763$ ($p=0.21$) |
-| **`clip_vit_b16`** | $-0.0935$ ($p=0.12$) | $-0.0926$ ($p=0.13$) | $+0.0312$ ($p=0.61$) | $-0.0284$ ($p=0.64$) | $-0.0249$ ($p=0.68$) | $-0.1056$ ($p=0.08$) |
+| **`clip_vit_b16`** | $-0.02$ | $-0.03$ | **`$+0.21^*$`** | **`$+0.19^*$`** | **`$+0.35^*$`** | **`$+0.17^*$`** |
+| **`barlowtwins`** | **`$+0.23^*$`** | **`$+0.15$`** | **`$-0.20^*$`** | **`$-0.18^*$`** | $-0.05$ | $+0.08$ |
+| **`resnet152`** | $+0.01$ | **`$+0.13$`** | $0.00$ | $+0.09$ | **`$+0.21^*$`** | **`$+0.19^*$`** |
+| **`densenet161`** | $+0.07$ | $+0.07$ | $+0.01$ | $-0.04$ | $-0.10$ | $-0.04$ |
+| **`efficientnetb3`** | **`$+0.14$`** | **`$+0.18^*$`** | $+0.07$ | $+0.10$ | **`$+0.14$`** | **`$+0.18^*$`** |
+| **`vgg19`** | $+0.05$ | $+0.01$ | $+0.09$ | $+0.02$ | $-0.01$ | $+0.04$ |
+| **`vgg16`** | $+0.08$ | $+0.02$ | $-0.08$ | $-0.06$ | $-0.03$ | $+0.03$ |
 
 ### 6.2 Correlation Between Per-Image Within-Architecture Consistency and Model MAE (Updates Appendix Table 11 `tab:consistency_vs_error`)
 
-Pearson correlation $r$ ($p$-value) across the $N = 273$ held-out test stimuli between per-image attribution consistency and mean absolute prediction error $\text{MAE}_i = \frac{1}{10}\sum_{k=1}^{10} |\hat{y}_i^{(k)} - y_i|$:
+Pearson correlation $r$ across the $N = 273$ index-aligned held-out test stimuli between per-image attribution consistency and mean absolute prediction error $\text{MAE}_i = \frac{1}{10}\sum_{k=1}^{10} |\hat{y}_i^{(k)} - y_i|$ (**bold**: $p < .05$ uncorrected; **0/42** BH-FDR survivors, $\min q = 0.139$):
 
 | Architecture | Grad-CAM ($r$) | Grad-CAM (IoU@15%) | MPM ($r$) | MPM (IoU@15%) | LIME ($r$) | LIME (IoU@15%) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`vgg16`** | $-0.0199$ ($p=0.74$) | $+0.0813$ ($p=0.18$) | $+0.0200$ ($p=0.74$) | $+0.0003$ ($p=1.00$) | $-0.0053$ ($p=0.93$) | $-0.0679$ ($p=0.26$) |
-| **`vgg19`** | $+0.0327$ ($p=0.59$) | $-0.0058$ ($p=0.92$) | $-0.0285$ ($p=0.64$) | $-0.0261$ ($p=0.67$) | $+0.0557$ ($p=0.36$) | $-0.0035$ ($p=0.95$) |
-| **`resnet152`** | $-0.0993$ ($p=0.10$) | $-0.1017$ ($p=0.09$) | $-0.0298$ ($p=0.62$) | $-0.0376$ ($p=0.54$) | $-0.0752$ ($p=0.22$) | $-0.0465$ ($p=0.44$) |
-| **`densenet161`** | $-0.0631$ ($p=0.30$) | $-0.0708$ ($p=0.24$) | $+0.0895$ ($p=0.14$) | $+0.0460$ ($p=0.45$) | $+0.0052$ ($p=0.93$) | $+0.0797$ ($p=0.19$) |
-| **`efficientnetb3`** | $+0.0302$ ($p=0.62$) | $+0.0128$ ($p=0.83$) | $-0.0515$ ($p=0.40$) | $-0.0108$ ($p=0.86$) | $-0.0453$ ($p=0.46$) | $-0.1210$ ($p=0.05$) |
-| **`barlowtwins`** | $-0.0628$ ($p=0.30$) | $-0.0400$ ($p=0.51$) | $-0.0032$ ($p=0.96$) | $+0.0097$ ($p=0.87$) | $-0.0600$ ($p=0.32$) | $-0.0002$ ($p=1.00$) |
-| **`clip_vit_b16`** | $-0.1502$ ($p=0.01$) | $-0.0700$ ($p=0.25$) | $+0.0222$ ($p=0.72$) | $+0.0168$ ($p=0.78$) | $+0.0905$ ($p=0.14$) | $+0.0663$ ($p=0.28$) |
+| **`clip_vit_b16`** | $-0.01$ | $+0.02$ | $-0.07$ | $-0.03$ | $+0.01$ | $+0.06$ |
+| **`barlowtwins`** | $+0.06$ | $-0.01$ | $+0.07$ | $+0.01$ | $-0.05$ | $-0.03$ |
+| **`resnet152`** | $+0.04$ | $+0.08$ | $+0.11$ | $+0.02$ | **`$+0.16$`** | $-0.04$ |
+| **`densenet161`** | $-0.07$ | **`$-0.12$`** | $-0.04$ | **`$-0.18$`** | $+0.10$ | $0.00$ |
+| **`efficientnetb3`** | $+0.03$ | $+0.02$ | $+0.10$ | $+0.01$ | **`$+0.15$`** | $-0.04$ |
+| **`vgg19`** | $-0.01$ | $-0.09$ | $-0.03$ | $+0.02$ | $-0.03$ | $+0.07$ |
+| **`vgg16`** | $-0.02$ | $-0.01$ | $+0.02$ | $+0.07$ | $-0.08$ | $-0.03$ |
 
 ---
 
