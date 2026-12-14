@@ -82,6 +82,7 @@ def plot_performance(
     individual: dict[str, list[tuple[float, float]]],
     combined: dict[str, list[tuple[float, float]]],
     output: Path,
+    color: bool = False,
 ) -> None:
     """Plot seven individual models and two ensembles in three metric panels.
 
@@ -136,13 +137,15 @@ def plot_performance(
         for position, row in zip(positions, rows, strict=True):
             mean, sd = row[index]
             is_ensemble = position > 8
+            point_color = ("#D55E00" if is_ensemble else "#0072B2") if color else "black"
+            face_color = point_color if color else ("white" if is_ensemble else "black")
             axis.errorbar(
                 mean,
                 position,
                 xerr=sd,
                 fmt="D" if is_ensemble else "o",
-                color="black",
-                markerfacecolor="white" if is_ensemble else "black",
+                color=point_color,
+                markerfacecolor=face_color,
                 markersize=3.7 if is_ensemble else 3.1,
                 elinewidth=0.95,
                 capsize=2,
@@ -192,6 +195,11 @@ def main() -> None:
         default=DEFAULT_OUTPUT_DIR,
         help="Directory for the SVG and PDF outputs",
     )
+    parser.add_argument(
+        "--color",
+        action="store_true",
+        help="Render in color (#0072B2 for Experiment 1, #D55E00 for Experiment 3)",
+    )
     args = parser.parse_args()
     if args.manuscript is not None:
         source = args.manuscript.read_text(encoding="utf-8")
@@ -204,8 +212,9 @@ def main() -> None:
         combined = DEFAULT_COMBINED
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    output = args.output_dir / "exp1_exp3_performance"
-    plot_performance(individual, combined, output)
+    stem = "exp1_exp3_performance_color" if args.color else "exp1_exp3_performance"
+    output = args.output_dir / stem
+    plot_performance(individual, combined, output, color=args.color)
 
 
 if __name__ == "__main__":

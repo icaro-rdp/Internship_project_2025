@@ -31,6 +31,7 @@ class MethodStyle(NamedTuple):
     marker: str
     dodge_x: float
     dodge_y: float
+    linestyle: str = "-"
 
 
 WITHIN_ARCH_DATA: dict[str, dict[str, dict[str, tuple[float, float]]]] = {
@@ -205,6 +206,18 @@ METHOD_STYLES: dict[str, MethodStyle] = {
     "LIME": MethodStyle(color="#009E73", marker="^", dodge_x=0.075, dodge_y=0.21),
 }
 
+BW_METHOD_STYLES: dict[str, MethodStyle] = {
+    "Grad-CAM": MethodStyle(
+        color="#111111", marker="o", dodge_x=-0.075, dodge_y=-0.21, linestyle="-"
+    ),
+    "MPM": MethodStyle(
+        color="#111111", marker="s", dodge_x=0.00, dodge_y=0.00, linestyle="--"
+    ),
+    "LIME": MethodStyle(
+        color="#111111", marker="^", dodge_x=0.075, dodge_y=0.21, linestyle=":"
+    ),
+}
+
 DEFAULT_TEST_IMAGE_COUNT: int = 273
 DEFAULT_OUTPUT_DIR = Path("Outputs/Experiment_2_variants/Plots")
 DEFAULT_FILE_STEM = "within_arch_consistency_profiles"
@@ -231,13 +244,14 @@ def _plot_iou_panel(
     sem_divisor: float,
     show_y: bool,
     show_x: bool,
+    styles: dict[str, MethodStyle] = METHOD_STYLES,
 ) -> None:
     """Render one architecture's 3-line IoU (5%, 15%, 25%) panel with ±1 SEM bars."""
     x_iou = np.array([0.0, 1.0, 2.0])
     arch_data = WITHIN_ARCH_DATA[architecture]
 
     for method in METHODS:
-        style = METHOD_STYLES[method]
+        style = styles[method]
         means, sems = _extract_means_and_sems(
             [arch_data[method][key] for key in IOU_KEYS],
             sem_divisor=sem_divisor,
@@ -248,9 +262,10 @@ def _plot_iou_panel(
             yerr=sems,
             color=style.color,
             marker=style.marker,
-            markersize=2.7,
+            linestyle=style.linestyle,
+            markersize=3.1,
             markeredgecolor="white",
-            markeredgewidth=0.4,
+            markeredgewidth=0.45,
             linewidth=0.85,
             elinewidth=0.8,
             capsize=2.0,
@@ -293,21 +308,25 @@ def _plot_iou_panel(
         ARCH_DISPLAY_NAMES[architecture],
         loc="left",
         fontsize=7.8,
-        fontweight=600,
+        fontweight="bold",
         color=TEXT_DARK,
         pad=9,
     )
 
 
-def _plot_legend_card(ax: plt.Axes) -> None:
+def _plot_legend_card(
+    ax: plt.Axes,
+    styles: dict[str, MethodStyle] = METHOD_STYLES,
+) -> None:
     """Render the XAI Method legend card in the 8th slot of Panel A."""
     ax.axis("off")
     handles = [
         mlines.Line2D(
             [],
             [],
-            color=METHOD_STYLES[method].color,
-            marker=METHOD_STYLES[method].marker,
+            color=styles[method].color,
+            marker=styles[method].marker,
+            linestyle=styles[method].linestyle,
             markersize=4.5,
             markeredgecolor="white",
             markeredgewidth=0.5,
@@ -332,7 +351,7 @@ def _plot_legend_card(ax: plt.Axes) -> None:
         handletextpad=0.55,
         fontsize=7.1,
     )
-    legend.get_title().set_fontweight(600)
+    legend.get_title().set_fontweight("bold")
     legend.get_title().set_color(TEXT_DARK)
     legend.get_frame().set_linewidth(0.75)
 
@@ -341,6 +360,7 @@ def _plot_pearson_panel(
     ax: plt.Axes,
     architectures: Sequence[str],
     sem_divisor: float,
+    styles: dict[str, MethodStyle] = METHOD_STYLES,
 ) -> None:
     """Render Panel B (Pearson Correlation horizontal dot-and-SEM strip)."""
     y_pos = np.arange(len(architectures))
@@ -348,7 +368,7 @@ def _plot_pearson_panel(
         ax.axhspan(row_idx - 0.5, row_idx + 0.5, color="#F4F6F9", zorder=0, lw=0)
 
     for method in METHODS:
-        style = METHOD_STYLES[method]
+        style = styles[method]
         means, sems = _extract_means_and_sems(
             [WITHIN_ARCH_DATA[arch][method]["corr"] for arch in architectures],
             sem_divisor=sem_divisor,
@@ -359,9 +379,9 @@ def _plot_pearson_panel(
             xerr=sems,
             fmt=style.marker,
             color=style.color,
-            markersize=2.9,
+            markersize=3.3,
             markeredgecolor="white",
-            markeredgewidth=0.45,
+            markeredgewidth=0.5,
             elinewidth=1.1,
             capsize=2.1,
             capthick=0.95,
@@ -386,7 +406,7 @@ def _plot_pearson_panel(
     display_labels = [ARCH_DISPLAY_NAMES[arch] for arch in architectures]
     ax.set_ylim(len(architectures) - 0.5, -0.5)
     ax.set_yticks(y_pos)
-    ax.set_yticklabels(display_labels, fontsize=7.7, color=TEXT_DARK, fontweight=600)
+    ax.set_yticklabels(display_labels, fontsize=7.7, color=TEXT_DARK, fontweight="bold")
     ax.tick_params(axis="y", length=0, pad=6)
 
     for spine in ("top", "right", "left"):
@@ -485,6 +505,7 @@ def render_within_arch_profile_figure(
     architectures: Sequence[str] = ARCHITECTURES_BY_PERFORMANCE,
     n_samples: int = DEFAULT_TEST_IMAGE_COUNT,
     dpi: int = 600,
+    bw: bool = False,
 ) -> tuple[Path, Path]:
     """Render Panel A (7 Spatial IoU sub-panels) + full-height Panel B (Pearson Correlation).
 
@@ -494,10 +515,13 @@ def render_within_arch_profile_figure(
         architectures: Row/panel display order of model architectures.
         n_samples: Sample size used to compute SEM = SD / sqrt(n_samples).
         dpi: Export resolution in dots per inch for PDF and PNG outputs.
+        bw: If True, render using black-and-white/grayscale styles and distinct
+            linestyles.
 
     Returns:
         Tuple of paths to the saved PDF and PNG files.
     """
+    styles = BW_METHOD_STYLES if bw else METHOD_STYLES
     output_dir.mkdir(parents=True, exist_ok=True)
     sem_divisor = float(np.sqrt(n_samples))
 
@@ -505,7 +529,7 @@ def render_within_arch_profile_figure(
     plt.rcParams.update(
         {
             "font.family": "sans-serif",
-            "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
+            "font.sans-serif": ["Arial", "Helvetica", "Liberation Sans", "DejaVu Sans"],
             "figure.facecolor": "white",
             "axes.facecolor": "white",
             "pdf.fonttype": 42,
@@ -538,12 +562,15 @@ def render_within_arch_profile_figure(
             sem_divisor=sem_divisor,
             show_y=is_first_col,
             show_x=is_first_col,
+            styles=styles,
         )
 
-    _plot_legend_card(axes_a[-1])
+    _plot_legend_card(axes_a[-1], styles=styles)
 
     ax_b = fig.add_subplot(outer[1])
-    _plot_pearson_panel(ax_b, architectures=architectures, sem_divisor=sem_divisor)
+    _plot_pearson_panel(
+        ax_b, architectures=architectures, sem_divisor=sem_divisor, styles=styles
+    )
     _add_figure_annotations(fig, axes_a=axes_a, ax_b=ax_b)
 
     pdf_path = output_dir / f"{file_stem}.pdf"
@@ -597,6 +624,11 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
         default=600,
         help="Export DPI for PDF and PNG outputs (default: 600).",
     )
+    parser.add_argument(
+        "--bw",
+        action="store_true",
+        help="Render in black-and-white / grayscale with distinct linestyles.",
+    )
     return parser.parse_args(argv)
 
 
@@ -617,6 +649,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         file_stem=args.file_stem,
         n_samples=args.n_samples,
         dpi=args.dpi,
+        bw=args.bw,
     )
 
 
