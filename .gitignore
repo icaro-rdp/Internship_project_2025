@@ -37,10 +37,10 @@ ENV/
 *.swo
 
 #Output directories
-Outputs
-Outputs/
-**/Outputs
-Outputs/
+Outputs/*
+!Outputs/paper/
+Outputs/paper/*
+!Outputs/paper/figures/
 */main/Experiments/Outputs/*
 Image_Authenticity_prediction/main/Experiments/Outputs
 Outputs/benchmark*.json

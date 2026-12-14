@@ -701,6 +701,12 @@ def run_visualization(
 
 def main() -> None:
     """CLI entrypoint for saliency overlay visualization."""
+    plt.rcParams.update(
+        {
+            "font.family": "sans-serif",
+            "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
+        }
+    )
     parser = argparse.ArgumentParser(
         description="Generate saliency overlays and comparison grids from precomputed .npy heatmaps."
     )

@@ -695,6 +695,12 @@ def build_arg_parser() -> argparse.ArgumentParser:
 
 def main() -> int:
     """Main CLI entry point."""
+    plt.rcParams.update(
+        {
+            "font.family": "sans-serif",
+            "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
+        }
+    )
     parser = build_arg_parser()
     args = parser.parse_args()
 

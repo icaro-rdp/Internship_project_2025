@@ -444,6 +444,12 @@ def generate_all_metric_panels(
 
 def main() -> None:
     """CLI entrypoint for generating across-architecture similarity and metric panels."""
+    plt.rcParams.update(
+        {
+            "font.family": "sans-serif",
+            "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
+        }
+    )
     parser = argparse.ArgumentParser(
         description="Generate across-architecture explanation similarity and metric A/B/C panels.",
     )

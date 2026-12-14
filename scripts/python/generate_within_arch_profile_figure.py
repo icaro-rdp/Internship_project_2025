@@ -505,7 +505,7 @@ def render_within_arch_profile_figure(
     plt.rcParams.update(
         {
             "font.family": "sans-serif",
-            "font.sans-serif": ["Montserrat", "DejaVu Sans", "Arial", "Helvetica"],
+            "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
             "figure.facecolor": "white",
             "axes.facecolor": "white",
             "pdf.fonttype": 42,
