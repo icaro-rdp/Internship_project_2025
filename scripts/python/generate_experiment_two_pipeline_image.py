@@ -62,8 +62,9 @@ svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2160 1240" width=
     <text x="52" y="82" font-family="{FONT_TITLE}" font-weight="bold" font-size="48" fill="#000000">Input Image Set</text>
     <text x="52" y="148" font-family="{FONT_BODY}" font-size="30" fill="#000000">
       <tspan x="52" dy="0">Held-out test set (N = 273</tspan>
-      <tspan x="52" dy="38">images) evaluated for human</tspan>
-      <tspan x="52" dy="38">authenticity and quality ratings.</tspan>
+      <tspan x="52" dy="38">images) evaluated by humans</tspan>
+      <tspan x="52" dy="38">making authenticity and quality</tspan>
+      <tspan x="52" dy="38">ratings.</tspan>
     </text>
   </g>
 
@@ -97,13 +98,14 @@ svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2160 1240" width=
     <rect x="770" y="20" width="1370" height="370" fill="{BOX_BG}" stroke="{STROKE}" stroke-width="{BOX_WIDTH}" />
     <text x="812" y="88" font-family="{FONT_TITLE}" font-weight="bold" font-size="48" fill="#000000">Within-Architecture Consistency</text>
     <text x="812" y="156" font-family="{FONT_TITLE}" font-weight="bold" font-size="33" fill="#000000">Per-image consistency</text>
-    <text x="812" y="200" font-family="{FONT_BODY}" font-size="30" fill="#000000">
-      <tspan x="812" dy="0">• Compare the 10 variant maps per image</tspan>
-      <tspan x="834" dy="36">within each architecture and method using</tspan>
-      <tspan x="834" dy="36">pairwise spatial correlation and IoU.</tspan>
+    <text x="812" y="212" font-family="{FONT_BODY}" font-size="30" fill="#000000">
+      <tspan x="812" dy="0">• Within each architecture and method,</tspan>
+      <tspan x="834" dy="36">compare the 10 variant maps per image.</tspan>
+      <tspan x="812" dy="46">• Uses pairwise spatial correlation and</tspan>
+      <tspan x="834" dy="36">Intersection Over Union (IoU).</tspan>
     </text>
     <text x="1480" y="156" font-family="{FONT_TITLE}" font-weight="bold" font-size="33" fill="#000000">Analyses</text>
-    <text x="1480" y="200" font-family="{FONT_BODY}" font-size="30" fill="#000000">
+    <text x="1480" y="212" font-family="{FONT_BODY}" font-size="30" fill="#000000">
       <tspan x="1480" dy="0">• Mean and SD of intra-model</tspan>
       <tspan x="1502" dy="36">stability.</tspan>
       <tspan x="1480" dy="46">• Relation between explanation</tspan>
@@ -116,7 +118,7 @@ svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2160 1240" width=
     <rect x="770" y="420" width="1370" height="390" fill="{BOX_BG}" stroke="{STROKE}" stroke-width="{BOX_WIDTH}" />
     <text x="812" y="488" font-family="{FONT_TITLE}" font-weight="bold" font-size="48" fill="#000000">Across-Architecture Consistency</text>
     <text x="812" y="556" font-family="{FONT_TITLE}" font-weight="bold" font-size="33" fill="#000000">Per-image agreement score</text>
-    <text x="812" y="600" font-family="{FONT_BODY}" font-size="30" fill="#000000">
+    <text x="812" y="612" font-family="{FONT_BODY}" font-size="30" fill="#000000">
       <tspan x="812" dy="0">• For each architecture and method, average</tspan>
       <tspan x="834" dy="36">the 10 variant maps into an architecture</tspan>
       <tspan x="834" dy="36">prototype.</tspan>
@@ -124,7 +126,7 @@ svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2160 1240" width=
       <tspan x="834" dy="36">pairs for each explanation method.</tspan>
     </text>
     <text x="1480" y="556" font-family="{FONT_TITLE}" font-weight="bold" font-size="33" fill="#000000">Analyses</text>
-    <text x="1480" y="600" font-family="{FONT_BODY}" font-size="30" fill="#000000">
+    <text x="1480" y="612" font-family="{FONT_BODY}" font-size="30" fill="#000000">
       <tspan x="1480" dy="0">• Mean and SD of prototype</tspan>
       <tspan x="1502" dy="36">agreement across distinct</tspan>
       <tspan x="1502" dy="36">architectures (pairwise</tspan>
@@ -135,20 +137,20 @@ svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2160 1240" width=
   <g id="box-cross-method">
     <rect x="770" y="840" width="1370" height="380" fill="{BOX_BG}" stroke="{STROKE}" stroke-width="{BOX_WIDTH}" />
     <text x="812" y="902" font-family="{FONT_TITLE}" font-weight="bold" font-size="48" fill="#000000">Cross-Method Agreement</text>
-    <text x="812" y="966" font-family="{FONT_TITLE}" font-weight="bold" font-size="33" fill="#000000">Pairwise checkpoint alignment</text>
-    <text x="812" y="1008" font-family="{FONT_BODY}" font-size="30" fill="#000000">
-      <tspan x="812" dy="0">• Compare heatmaps across methods</tspan>
-      <tspan x="834" dy="36">(Grad-CAM vs. MPM, Grad-CAM vs.</tspan>
-      <tspan x="834" dy="36">LIME, MPM vs. LIME) evaluated on the</tspan>
-      <tspan x="834" dy="36">exact same model checkpoint</tspan>
-      <tspan x="834" dy="36">(10 variants × 273 images).</tspan>
+    <text x="812" y="966" font-family="{FONT_TITLE}" font-weight="bold" font-size="33" fill="#000000">Per-image agreement score</text>
+    <text x="812" y="1020" font-family="{FONT_BODY}" font-size="30" fill="#000000">
+      <tspan x="812" dy="0">• For each image and architecture, average</tspan>
+      <tspan x="834" dy="36">the 10 variant maps into an architecture</tspan>
+      <tspan x="834" dy="36">prototype.</tspan>
+      <tspan x="812" dy="46">• Correlate prototypes across all XAI</tspan>
+      <tspan x="834" dy="36">methods for each architecture.</tspan>
     </text>
     <text x="1480" y="966" font-family="{FONT_TITLE}" font-weight="bold" font-size="33" fill="#000000">Analyses</text>
-    <text x="1480" y="1008" font-family="{FONT_BODY}" font-size="30" fill="#000000">
-      <tspan x="1480" dy="0">• Pairwise spatial correlation and</tspan>
-      <tspan x="1502" dy="36">IoU@15% within identical model</tspan>
-      <tspan x="1502" dy="36">variants (testing for methodological</tspan>
-      <tspan x="1502" dy="36">divergence).</tspan>
+    <text x="1480" y="1020" font-family="{FONT_BODY}" font-size="30" fill="#000000">
+      <tspan x="1480" dy="0">• Mean and SD of prototype</tspan>
+      <tspan x="1502" dy="36">agreement across XAI methods</tspan>
+      <tspan x="1502" dy="36">within each architecture (pairwise</tspan>
+      <tspan x="1502" dy="36">correlation and IoU@15%).</tspan>
     </text>
   </g>
 </svg>"""
