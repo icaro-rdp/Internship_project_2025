@@ -22,7 +22,7 @@ ARROW_WIDTH = 4.5
 STACKED_MAPS_FILE = OUTPUT_FILE.parent / "stacked_maps.png"
 stacked_maps_b64 = base64.b64encode(STACKED_MAPS_FILE.read_bytes()).decode("ascii")
 
-svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2336 1752" width="2336" height="1752">
+svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2160 1240" width="2160" height="1240">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="{ARROW_COLOR}" />
@@ -41,113 +41,114 @@ svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2336 1752" width=
     </linearGradient>
   </defs>
 
-  <rect width="2336" height="1752" fill="{BG_COLOR}" />
+  <rect width="2160" height="1240" fill="{BG_COLOR}" />
 
   <g id="connectors" fill="none" stroke="{ARROW_COLOR}" stroke-width="{ARROW_WIDTH}">
-    <path d="M 321, 493 L 321, 663" marker-end="url(#arrow)" />
-    <path d="M 580, 879 L 660, 879" />
-    <path d="M 660, 300 L 660, 1446" />
-    <path d="M 660, 300 L 856, 300" marker-end="url(#arrow)" />
-    <path d="M 660, 879 L 856, 879" marker-end="url(#arrow)" />
-    <path d="M 660, 1446 L 856, 1446" marker-end="url(#arrow)" />
+    <path d="M 279, 290 L 279, 370" marker-end="url(#arrow)" />
+    <path d="M 538, 615 L 605, 615" />
+    <path d="M 605, 205 L 605, 1030" />
+    <path d="M 605, 205 L 760, 205" marker-end="url(#arrow)" />
+    <path d="M 605, 615 L 760, 615" marker-end="url(#arrow)" />
+    <path d="M 605, 1030 L 760, 1030" marker-end="url(#arrow)" />
   </g>
-  <g font-family="{FONT_BODY}" font-style="italic" font-size="32" font-weight="bold" text-anchor="middle" fill="#000000">
-    <text x="758" y="252">Path A</text>
-    <text x="758" y="832">Path B</text>
-    <text x="758" y="1400">Path C</text>
+  <g font-family="{FONT_BODY}" font-style="italic" font-size="30" font-weight="bold" text-anchor="middle" fill="#000000">
+    <text x="682" y="187">Path A</text>
+    <text x="682" y="597">Path B</text>
+    <text x="682" y="1012">Path C</text>
   </g>
 
   <g id="box-input-image-set">
-    <rect x="62" y="57" width="518" height="436" fill="{BOX_BG}" stroke="{STROKE}" stroke-width="{BOX_WIDTH}" />
-    <text x="96" y="123" font-family="{FONT_TITLE}" font-weight="bold" font-size="51" fill="#000000">Input Image Set</text>
-    <text x="96" y="215" font-family="{FONT_BODY}" font-size="32" fill="#000000">
-      <tspan x="96" dy="0">Held-out test set (N = 273</tspan>
-      <tspan x="96" dy="38">images) evaluated for human</tspan>
-      <tspan x="96" dy="38">authenticity and quality ratings.</tspan>
+    <rect x="20" y="20" width="518" height="270" fill="{BOX_BG}" stroke="{STROKE}" stroke-width="{BOX_WIDTH}" />
+    <text x="52" y="82" font-family="{FONT_TITLE}" font-weight="bold" font-size="48" fill="#000000">Input Image Set</text>
+    <text x="52" y="148" font-family="{FONT_BODY}" font-size="30" fill="#000000">
+      <tspan x="52" dy="0">Held-out test set (N = 273</tspan>
+      <tspan x="52" dy="38">images) evaluated for human</tspan>
+      <tspan x="52" dy="38">authenticity and quality ratings.</tspan>
     </text>
   </g>
 
   <g id="box-generate-explanation-maps">
-    <rect x="62" y="674" width="518" height="1016" fill="{BOX_BG}" stroke="{STROKE}" stroke-width="{BOX_WIDTH}" />
-    <text x="96" y="736" font-family="{FONT_TITLE}" font-weight="bold" font-size="51" fill="#000000">
-      <tspan x="96" dy="0">Generate</tspan>
-      <tspan x="96" dy="44">Explanation Maps</tspan>
+    <rect x="20" y="380" width="518" height="840" fill="{BOX_BG}" stroke="{STROKE}" stroke-width="{BOX_WIDTH}" />
+    <text x="52" y="440" font-family="{FONT_TITLE}" font-weight="bold" font-size="48" fill="#000000">
+      <tspan x="52" dy="0">Generate</tspan>
+      <tspan x="52" dy="46">Explanation Maps</tspan>
     </text>
-    <text x="96" y="880" font-family="{FONT_BODY}" font-size="32" fill="#000000">
-      <tspan x="96" dy="0">10 independent model variants</tspan>
-      <tspan x="96" dy="36">per architecture across 3 XAI</tspan>
-      <tspan x="96" dy="36">paradigms:</tspan>
+    <text x="52" y="555" font-family="{FONT_BODY}" font-size="29" fill="#000000">
+      <tspan x="52" dy="0">10 independent model variants</tspan>
+      <tspan x="52" dy="36">per architecture across 3 XAI</tspan>
+      <tspan x="52" dy="36">paradigms:</tspan>
     </text>
-    <text x="96" y="1005" font-family="{FONT_BODY}" font-size="32" fill="#000000">
+    <text x="52" y="678" font-family="{FONT_BODY}" font-size="29" fill="#000000">
       <tspan font-weight="bold">• Grad-CAM: </tspan><tspan>Gradient-based</tspan>
-      <tspan x="116" dy="34">activation</tspan>
+      <tspan x="72" dy="34">activation</tspan>
     </text>
-    <text x="96" y="1100" font-family="{FONT_BODY}" font-size="32" fill="#000000">
+    <text x="52" y="765" font-family="{FONT_BODY}" font-size="29" fill="#000000">
       <tspan font-weight="bold">• MPM: </tspan><tspan>Multi-scale occlusion</tspan>
-      <tspan x="116" dy="34">(pixel perturbation)</tspan>
+      <tspan x="72" dy="34">(pixel perturbation)</tspan>
     </text>
-    <text x="96" y="1195" font-family="{FONT_BODY}" font-size="32" fill="#000000">
+    <text x="52" y="852" font-family="{FONT_BODY}" font-size="29" fill="#000000">
       <tspan font-weight="bold">• LIME: </tspan><tspan>Superpixel surrogate</tspan>
-      <tspan x="116" dy="34">modeling</tspan>
+      <tspan x="72" dy="34">modeling</tspan>
     </text>
-    <image href="data:image/png;base64,{stacked_maps_b64}" x="81" y="1250" width="480" height="360" preserveAspectRatio="xMidYMid meet" />
+    <image href="data:image/png;base64,{stacked_maps_b64}" x="92" y="915" width="373" height="280" preserveAspectRatio="xMidYMid meet" />
   </g>
 
   <g id="box-within-architecture">
-    <rect x="866" y="57" width="1413" height="504" fill="{BOX_BG}" stroke="{STROKE}" stroke-width="{BOX_WIDTH}" />
-    <text x="910" y="128" font-family="{FONT_TITLE}" font-weight="bold" font-size="51" fill="#000000">Within-Architecture Consistency</text>
-    <text x="910" y="225" font-family="{FONT_TITLE}" font-weight="bold" font-size="36" fill="#000000">Per-image consistency</text>
-    <text x="910" y="270" font-family="{FONT_BODY}" font-size="32" fill="#000000">
-      <tspan x="910" dy="0">• Compare the 10 variant maps per image</tspan>
-      <tspan x="932" dy="36">within each architecture and method using</tspan>
-      <tspan x="932" dy="36">pairwise spatial correlation and IoU.</tspan>
+    <rect x="770" y="20" width="1370" height="370" fill="{BOX_BG}" stroke="{STROKE}" stroke-width="{BOX_WIDTH}" />
+    <text x="812" y="88" font-family="{FONT_TITLE}" font-weight="bold" font-size="48" fill="#000000">Within-Architecture Consistency</text>
+    <text x="812" y="156" font-family="{FONT_TITLE}" font-weight="bold" font-size="33" fill="#000000">Per-image consistency</text>
+    <text x="812" y="200" font-family="{FONT_BODY}" font-size="30" fill="#000000">
+      <tspan x="812" dy="0">• Compare the 10 variant maps per image</tspan>
+      <tspan x="834" dy="36">within each architecture and method using</tspan>
+      <tspan x="834" dy="36">pairwise spatial correlation and IoU.</tspan>
     </text>
-    <text x="1600" y="225" font-family="{FONT_TITLE}" font-weight="bold" font-size="36" fill="#000000">Analyses</text>
-    <text x="1600" y="270" font-family="{FONT_BODY}" font-size="32" fill="#000000">
-      <tspan x="1600" dy="0">• Mean and SD of intra-model</tspan>
-      <tspan x="1622" dy="36">stability.</tspan>
-      <tspan x="1600" dy="48">• Relation between explanation</tspan>
-      <tspan x="1622" dy="36">consistency and human</tspan>
-      <tspan x="1622" dy="36">authenticity ratings.</tspan>
+    <text x="1480" y="156" font-family="{FONT_TITLE}" font-weight="bold" font-size="33" fill="#000000">Analyses</text>
+    <text x="1480" y="200" font-family="{FONT_BODY}" font-size="30" fill="#000000">
+      <tspan x="1480" dy="0">• Mean and SD of intra-model</tspan>
+      <tspan x="1502" dy="36">stability.</tspan>
+      <tspan x="1480" dy="46">• Relation between explanation</tspan>
+      <tspan x="1502" dy="36">consistency and human</tspan>
+      <tspan x="1502" dy="36">authenticity ratings.</tspan>
     </text>
   </g>
 
   <g id="box-across-architecture">
-    <rect x="866" y="621" width="1413" height="517" fill="{BOX_BG}" stroke="{STROKE}" stroke-width="{BOX_WIDTH}" />
-    <text x="910" y="694" font-family="{FONT_TITLE}" font-weight="bold" font-size="51" fill="#000000">Across-Architecture Consistency</text>
-    <text x="910" y="790" font-family="{FONT_TITLE}" font-weight="bold" font-size="36" fill="#000000">Per-image agreement score</text>
-    <text x="910" y="835" font-family="{FONT_BODY}" font-size="32" fill="#000000">
-      <tspan x="910" dy="0">• For each architecture and method, average</tspan>
-      <tspan x="932" dy="36">the 10 variant maps into an architecture</tspan>
-      <tspan x="932" dy="36">prototype.</tspan>
-      <tspan x="910" dy="46">• Correlate prototypes across all architecture</tspan>
-      <tspan x="932" dy="36">pairs for each explanation method.</tspan>
+    <rect x="770" y="420" width="1370" height="390" fill="{BOX_BG}" stroke="{STROKE}" stroke-width="{BOX_WIDTH}" />
+    <text x="812" y="488" font-family="{FONT_TITLE}" font-weight="bold" font-size="48" fill="#000000">Across-Architecture Consistency</text>
+    <text x="812" y="556" font-family="{FONT_TITLE}" font-weight="bold" font-size="33" fill="#000000">Per-image agreement score</text>
+    <text x="812" y="600" font-family="{FONT_BODY}" font-size="30" fill="#000000">
+      <tspan x="812" dy="0">• For each architecture and method, average</tspan>
+      <tspan x="834" dy="36">the 10 variant maps into an architecture</tspan>
+      <tspan x="834" dy="36">prototype.</tspan>
+      <tspan x="812" dy="46">• Correlate prototypes across all architecture</tspan>
+      <tspan x="834" dy="36">pairs for each explanation method.</tspan>
     </text>
-    <text x="1600" y="790" font-family="{FONT_TITLE}" font-weight="bold" font-size="36" fill="#000000">Analyses</text>
-    <text x="1600" y="835" font-family="{FONT_BODY}" font-size="32" fill="#000000">
-      <tspan x="1600" dy="0">• Mean and SD of prototype</tspan>
-      <tspan x="1622" dy="36">agreement across distinct</tspan>
-      <tspan x="1622" dy="36">architectures (pairwise</tspan>
-      <tspan x="1622" dy="36">correlation and IoU@15%).</tspan>
+    <text x="1480" y="556" font-family="{FONT_TITLE}" font-weight="bold" font-size="33" fill="#000000">Analyses</text>
+    <text x="1480" y="600" font-family="{FONT_BODY}" font-size="30" fill="#000000">
+      <tspan x="1480" dy="0">• Mean and SD of prototype</tspan>
+      <tspan x="1502" dy="36">agreement across distinct</tspan>
+      <tspan x="1502" dy="36">architectures (pairwise</tspan>
+      <tspan x="1502" dy="36">correlation and IoU@15%).</tspan>
     </text>
   </g>
 
   <g id="box-cross-method">
-    <rect x="866" y="1198" width="1413" height="497" fill="{BOX_BG}" stroke="{STROKE}" stroke-width="{BOX_WIDTH}" />
-    <text x="910" y="1268" font-family="{FONT_TITLE}" font-weight="bold" font-size="51" fill="#000000">Cross-Method Agreement</text>
-    <text x="910" y="1365" font-family="{FONT_TITLE}" font-weight="bold" font-size="36" fill="#000000">Pairwise prototype alignment</text>
-    <text x="910" y="1410" font-family="{FONT_BODY}" font-size="32" fill="#000000">
-      <tspan x="910" dy="0">• Compare architecture prototype</tspan>
-      <tspan x="932" dy="36">heatmaps across methods (Grad-CAM</tspan>
-      <tspan x="932" dy="36">vs. MPM, Grad-CAM vs. LIME, MPM vs.</tspan>
-      <tspan x="932" dy="36">LIME) per architecture (273 images).</tspan>
+    <rect x="770" y="840" width="1370" height="380" fill="{BOX_BG}" stroke="{STROKE}" stroke-width="{BOX_WIDTH}" />
+    <text x="812" y="902" font-family="{FONT_TITLE}" font-weight="bold" font-size="48" fill="#000000">Cross-Method Agreement</text>
+    <text x="812" y="966" font-family="{FONT_TITLE}" font-weight="bold" font-size="33" fill="#000000">Pairwise checkpoint alignment</text>
+    <text x="812" y="1008" font-family="{FONT_BODY}" font-size="30" fill="#000000">
+      <tspan x="812" dy="0">• Compare heatmaps across methods</tspan>
+      <tspan x="834" dy="36">(Grad-CAM vs. MPM, Grad-CAM vs.</tspan>
+      <tspan x="834" dy="36">LIME, MPM vs. LIME) evaluated on the</tspan>
+      <tspan x="834" dy="36">exact same model checkpoint</tspan>
+      <tspan x="834" dy="36">(10 variants × 273 images).</tspan>
     </text>
-    <text x="1600" y="1365" font-family="{FONT_TITLE}" font-weight="bold" font-size="36" fill="#000000">Analyses</text>
-    <text x="1600" y="1410" font-family="{FONT_BODY}" font-size="32" fill="#000000">
-      <tspan x="1600" dy="0">• Pairwise spatial correlation and</tspan>
-      <tspan x="1622" dy="36">IoU@15% within identical model</tspan>
-      <tspan x="1622" dy="36">variants (testing for methodological</tspan>
-      <tspan x="1622" dy="36">divergence).</tspan>
+    <text x="1480" y="966" font-family="{FONT_TITLE}" font-weight="bold" font-size="33" fill="#000000">Analyses</text>
+    <text x="1480" y="1008" font-family="{FONT_BODY}" font-size="30" fill="#000000">
+      <tspan x="1480" dy="0">• Pairwise spatial correlation and</tspan>
+      <tspan x="1502" dy="36">IoU@15% within identical model</tspan>
+      <tspan x="1502" dy="36">variants (testing for methodological</tspan>
+      <tspan x="1502" dy="36">divergence).</tspan>
     </text>
   </g>
 </svg>"""
