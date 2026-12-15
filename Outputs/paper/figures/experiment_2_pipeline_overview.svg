@@ -111,13 +111,12 @@
   <g id="box-cross-method">
     <rect x="866" y="1198" width="1413" height="497" fill="#ffffff" stroke="#000000" stroke-width="3" />
     <text x="910" y="1268" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="51" fill="#000000">Cross-Method Agreement</text>
-    <text x="910" y="1365" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="36" fill="#000000">Pairwise checkpoint alignment</text>
+    <text x="910" y="1365" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="36" fill="#000000">Pairwise prototype alignment</text>
     <text x="910" y="1410" font-family="Arial, Helvetica, sans-serif" font-size="32" fill="#000000">
-      <tspan x="910" dy="0">• Compare heatmaps across methods</tspan>
-      <tspan x="932" dy="36">(Grad-CAM vs. MPM, Grad-CAM vs.</tspan>
-      <tspan x="932" dy="36">LIME, MPM vs. LIME) evaluated on the</tspan>
-      <tspan x="932" dy="36">exact same model checkpoint</tspan>
-      <tspan x="932" dy="36">(10 variants × 273 images).</tspan>
+      <tspan x="910" dy="0">• Compare architecture prototype</tspan>
+      <tspan x="932" dy="36">heatmaps across methods (Grad-CAM</tspan>
+      <tspan x="932" dy="36">vs. MPM, Grad-CAM vs. LIME, MPM vs.</tspan>
+      <tspan x="932" dy="36">LIME) per architecture (273 images).</tspan>
     </text>
     <text x="1600" y="1365" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="36" fill="#000000">Analyses</text>
     <text x="1600" y="1410" font-family="Arial, Helvetica, sans-serif" font-size="32" fill="#000000">

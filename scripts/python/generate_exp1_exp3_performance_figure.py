@@ -169,7 +169,7 @@ def plot_performance(
     assert [axis.get_xlabel() for axis in axes] == ["RMSE", "PLCC", "SRCC"]
     for suffix in (".svg", ".pdf"):
         out_path = output.with_suffix(suffix)
-        fig.savefig(out_path, facecolor="white")
+        fig.savefig(out_path, facecolor="white", bbox_inches="tight", pad_inches=0.1)
         print(f"Wrote {out_path}")
     plt.close(fig)
 

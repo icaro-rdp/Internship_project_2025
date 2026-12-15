@@ -888,14 +888,26 @@ def run_comparisons(
                         ("spearman", "correlation"),
                     )
 
-    # --- 3. Cross-Method Comparison ---
+    # --- 3. Cross-Method Comparison (Prototype Heatmaps per Architecture) ---
     if "cross_methods" in kinds and len(methods) >= 2:
         file_maps = {m: get_file_map(m) for m in methods}
         cross_pairs_res: dict[str, dict[str, dict]] = {}
 
+        def _build_arch_prototype(
+            var_files: dict[str, Path],
+        ) -> np.ndarray | None:
+            loaded_vars = []
+            for fpath in var_files.values():
+                arr = load_and_resize_map(fpath, target_res)
+                if arr is not None:
+                    loaded_vars.append(arr)
+            if not loaded_vars:
+                return None
+            return np.mean(np.stack(loaded_vars, axis=0), axis=0)
+
         for m1, m2 in combinations(methods, 2):
             pair_label = f"{m1}_vs_{m2}"
-            info(f"[Cross-Methods] Comparing {m1} vs {m2}...")
+            info(f"[Cross-Methods] Comparing {m1} vs {m2} (prototypes)...")
             files1 = file_maps[m1]
             files2 = file_maps[m2]
             pair_res = {}
@@ -903,19 +915,15 @@ def run_comparisons(
             for m_name in files1:
                 if m_name not in files2:
                     continue
-                for var in files1[m_name]:
-                    if var not in files2[m_name]:
-                        continue
+                proto1 = _build_arch_prototype(files1[m_name])
+                proto2 = _build_arch_prototype(files2[m_name])
 
-                    arr1 = load_and_resize_map(files1[m_name][var], target_res)
-                    arr2 = load_and_resize_map(files2[m_name][var], target_res)
+                if proto1 is not None and proto2 is not None:
+                    res = compare_heatmaps([proto1, proto2], metrics=metrics)
+                    pair_res[m_name] = res
 
-                    if arr1 is not None and arr2 is not None:
-                        res = compare_heatmaps([arr1, arr2], metrics=metrics)
-                        pair_res[f"{m_name}_{var}"] = res
-
-                    del arr1, arr2
-                    gc.collect()
+                del proto1, proto2
+                gc.collect()
 
             if pair_res:
                 cross_pairs_res[pair_label] = pair_res
@@ -928,12 +936,17 @@ def run_comparisons(
         if cross_pairs_res:
             results["cross_methods_pairs"] = cross_pairs_res
 
-    # Save JSON
+    # Save JSON (merge with existing results if present)
     if save_json:
         out_path = DIRS["output"] / "experiment_2b_comparison.json"
         try:
+            merged_results = {}
+            if out_path.exists():
+                with open(out_path) as f:
+                    merged_results = json.load(f)
+            merged_results.update(results)
             with open(out_path, "w") as f:
-                json.dump(results, f, indent=2, cls=NpEncoder)
+                json.dump(merged_results, f, indent=2, cls=NpEncoder)
             info(f"Saved results to {out_path}")
         except (OSError, TypeError, ValueError) as e:
             error(f"JSON Save Failed: {e}")
