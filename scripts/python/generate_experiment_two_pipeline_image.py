@@ -80,15 +80,15 @@ svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2160 1240" width=
       <tspan x="52" dy="36">paradigms:</tspan>
     </text>
     <text x="52" y="678" font-family="{FONT_BODY}" font-size="29" fill="#000000">
-      <tspan font-weight="bold">• Grad-CAM: </tspan><tspan>Gradient-based</tspan>
+      <tspan font-weight="bold">• Grad-CAM:</tspan><tspan dx="8">Gradient-based</tspan>
       <tspan x="72" dy="34">activation</tspan>
     </text>
     <text x="52" y="765" font-family="{FONT_BODY}" font-size="29" fill="#000000">
-      <tspan font-weight="bold">• MPM: </tspan><tspan>Multi-scale occlusion</tspan>
+      <tspan font-weight="bold">• MPM:</tspan><tspan dx="8">Multi-scale occlusion</tspan>
       <tspan x="72" dy="34">(pixel perturbation)</tspan>
     </text>
     <text x="52" y="852" font-family="{FONT_BODY}" font-size="29" fill="#000000">
-      <tspan font-weight="bold">• LIME: </tspan><tspan>Superpixel surrogate</tspan>
+      <tspan font-weight="bold">• LIME:</tspan><tspan dx="8">Superpixel surrogate</tspan>
       <tspan x="72" dy="34">modeling</tspan>
     </text>
     <image href="data:image/png;base64,{stacked_maps_b64}" x="92" y="915" width="373" height="280" preserveAspectRatio="xMidYMid meet" />
