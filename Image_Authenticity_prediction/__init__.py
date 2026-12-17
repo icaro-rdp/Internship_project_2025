@@ -17,7 +17,7 @@ Usage:
     uv run python -m Image_Authenticity_prediction experiment-two --xai-methods all
     uv run python -m Image_Authenticity_prediction experiment-three --strategy all
 
-For more information, see README.md or SETUP_GUIDE.md
+For more information, see README.md or docs/SETUP_GUIDE.md
 """
 
 __version__ = "2.1.0"

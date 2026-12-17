@@ -5,50 +5,56 @@ A comprehensive overview of the Image Authenticity Prediction project structure,
 ## 📁 Complete Directory Structure
 
 ```
-Image_Authenticity_prediction/
-├── __main__.py                    # CLI entry point with commands
-├── requirements.txt               # Python dependencies
+Internship_project_2025/
+├── pyproject.toml                 # Project metadata and uv dependencies
+├── uv.lock                        # Locked dependency graph
 ├── README.md                      # Project overview and quick start
-├── SETUP_GUIDE.md                 # Detailed setup and import guide
-├── QUICK_REFERENCE.md             # Command and import cheat sheet
-├── PROJECT_STRUCTURE.md           # This file
-├── TODO.md                        # Development tasks and known issues
+├── CONTEXT.md                     # Canonical domain glossary
+├── AGENTS.md                      # Agent instructions and conventions
+├── docs/                          # Project documentation
+│   ├── SETUP_GUIDE.md             # Detailed setup and import guide
+│   ├── QUICK_REFERENCE.md         # Command and import cheat sheet
+│   ├── PROJECT_STRUCTURE.md       # This file
+│   ├── adr/                       # Architecture Decision Records
+│   ├── agents/                    # Agent skill guidelines
+│   └── experiments/               # Experiment results summaries
+├── Outputs/                       # 🚫 GITIGNORED (except Outputs/paper/{data,figures,tables}/)
+│   ├── paper/                     # ✅ Git-synced paper artifacts (ADR-0006)
+│   │   ├── data/                  # Tidy Parquet result tables
+│   │   ├── figures/               # Reproducible manuscript PDFs
+│   │   └── tables/                # Generated booktabs LaTeX tables
+│   ├── Experiment_1_variants/     # From experiment_one.py (compute host only)
+│   │   ├── Weights/              # Trained model weights (.pth)
+│   │   ├── Ranking_arrays/       # Feature importance (.npy)
+│   │   ├── Ranking_Plots/        # Importance visualizations
+│   │   ├── Training_Plots/       # Loss curves
+│   │   ├── Training_History/     # Epoch metrics (JSON)
+│   │   └── Test_Results/         # Performance metrics
+│   ├── Experiment_2_variants/    # From experiment_two.py (compute host only)
+│   │   ├── XAI_Maps/
+│   │   │   ├── GradCAM/          # GradCAM attribution maps
+│   │   │   ├── Multiscale_Pixel_Masking/  # MPM attribution maps
+│   │   │   └── LIME/             # LIME attribution maps & SLIC segments
+│   │   └── Plots/                # Comparison visualizations
+│   └── Experiment_3_ensemble/    # From experiment_three.py (compute host only)
+│       ├── Weights/              # Stacking Ridge coefficients & weights
+│       └── Results/              # Ensemble metrics
 │
-├── Dataset/                       # ✅ Dataset annotations & manifests (images gitignored)
-│   ├── AIGCIQA2023/              # Main dataset location
-│   │   ├── DATASET_EXCLUSIONS.md # Full exclusion criteria and reproduction guide
-│   │   ├── prompt_exclusion_manifest.csv # 100-prompt status, criteria, and rationale
-│   │   ├── real_images_annotations.csv # 1,368 retained image annotations (tracked in git)
-│   │   ├── removed_images_details.csv # Full metadata of 1,032 excluded images
-│   │   ├── removed_images_summary.csv # Aggregated category/challenge counts
-│   │   ├── removed_images.txt    # Paths of 1,032 excluded images
-│   │   └── Image/                # 🚫 GITIGNORED - Local image files (0.png, ...)
-│   └── Single_score/             # Single participant scores (25 CSV files)
-│       ├── participant_01.csv
-│       ├── participant_02.csv
-│       └── ...
-│
-│   ├── Outputs/                       # 🚫 GITIGNORED (except Outputs/paper/{data,figures,tables}/)
-│   │   ├── paper/                     # ✅ Git-synced paper artifacts (ADR-0006)
-│   │   │   ├── data/                  # Tidy Parquet result tables
-│   │   │   ├── figures/               # Reproducible manuscript PDFs
-│   │   │   └── tables/                # Generated booktabs LaTeX tables
-│   │   ├── Experiment_1_variants/     # From experiment_one.py (compute host only)
-│   │   │   ├── Weights/              # Trained model weights (.pth)
-│   │   │   ├── Ranking_arrays/       # Feature importance (.npy)
-│   │   │   ├── Ranking_Plots/        # Importance visualizations
-│   │   │   ├── Training_Plots/       # Loss curves
-│   │   │   ├── Training_History/     # Epoch metrics (JSON)
-│   │   │   └── Test_Results/         # Performance metrics
-│   │   ├── Experiment_2_variants/    # From experiment_two.py (compute host only)
-│   │   │   ├── XAI_Maps/
-│   │   │   │   ├── GradCAM/          # GradCAM attribution maps
-│   │   │   │   ├── Multiscale_Pixel_Masking/  # MPM attribution maps
-│   │   │   │   └── LIME/             # LIME attribution maps & SLIC segments
-│   │   │   └── Plots/                # Comparison visualizations
-│   │   └── Experiment_3_ensemble/    # From experiment_three.py (compute host only)
-│   │       ├── Weights/              # Stacking Ridge coefficients & weights
-│   │       └── Results/              # Ensemble metrics
+└── Image_Authenticity_prediction/
+    ├── __main__.py                # CLI entry point with commands
+    ├── Dataset/                   # ✅ Dataset annotations & manifests (images gitignored)
+    │   ├── AIGCIQA2023/           # Main dataset location
+    │   │   ├── DATASET_EXCLUSIONS.md # Full exclusion criteria and reproduction guide
+    │   │   ├── prompt_exclusion_manifest.csv # 100-prompt status, criteria, and rationale
+    │   │   ├── real_images_annotations.csv # 1,368 retained image annotations (tracked in git)
+    │   │   ├── removed_images_details.csv # Full metadata of 1,032 excluded images
+    │   │   ├── removed_images_summary.csv # Aggregated category/challenge counts
+    │   │   ├── removed_images.txt # Paths of 1,032 excluded images
+    │   │   └── Image/             # 🚫 GITIGNORED - Local image files (allimg/0.png, ...)
+    │   └── Single_score/          # 🚫 GITIGNORED - Single participant scores (25 CSV files)
+    │       ├── participant_01.csv
+    │       ├── participant_02.csv
+    │       └── ...
 │
 └── main/                          # ✅ Core Python package
     ├── __init__.py               # Package initialization
@@ -95,19 +101,17 @@ Image_Authenticity_prediction/
 
 ### Root Level Files
 
-- **`__main__.py`**: CLI entry point enabling `python -m Image_Authenticity_prediction` commands. Handles training, evaluation, and experiment execution.
+- **`__main__.py`**: CLI entry point enabling `uv run python -m Image_Authenticity_prediction` commands. Handles training, evaluation, and experiment execution.
 
-- **`requirements.txt`**: Lists all Python dependencies. Install with `pip install -r requirements.txt`.
+- **`pyproject.toml` / `uv.lock`**: Project metadata and locked Python dependencies managed via `uv sync`.
 
 - **`README.md`**: Project overview with installation instructions, usage examples, and available features.
 
-- **`SETUP_GUIDE.md`**: Comprehensive guide covering project structure, git-ignored directories, output generation, module organization, import patterns, and troubleshooting.
+- **`docs/SETUP_GUIDE.md`**: Comprehensive guide covering project structure, git-ignored directories, output generation, module organization, import patterns, and troubleshooting.
 
-- **`QUICK_REFERENCE.md`**: Quick reference for common CLI commands, imports, and model configurations.
+- **`docs/QUICK_REFERENCE.md`**: Quick reference for common CLI commands, imports, and model configurations.
 
-- **`PROJECT_STRUCTURE.md`**: This file - detailed project structure documentation.
-
-- **`TODO.md`**: Development tasks, known issues, and planned features.
+- **`docs/PROJECT_STRUCTURE.md`**: This file - detailed project structure documentation.
 
 ### Core Package (`main/`)
 
@@ -445,47 +449,46 @@ train_model, test_model, plot_loss_history
 ### 1. Train a Model
 
 ```bash
-python -m Image_Authenticity_prediction train --model vgg16 --epochs 50 --patience 15
+uv run python -m Image_Authenticity_prediction train --model vgg16 --epochs 50 --patience 15
 ```
 
 ### 2. Evaluate a Model
 
 ```bash
-python -m Image_Authenticity_prediction evaluate --model vgg16 --weights Outputs/Experiment_1_variants/Weights/vgg16_best.pth
+uv run python -m Image_Authenticity_prediction evaluate --model vgg16 --weights Outputs/Experiment_1_variants/Weights/vgg16_best.pth
 ```
 
 ### 3. Run Complete Experiment 1
 
 ```bash
-python -m Image_Authenticity_prediction experiment-one --train --prune --test
+uv run python -m Image_Authenticity_prediction experiment-one --train --prune --test
 ```
 
 ### 4. Generate XAI Maps
 
 ```bash
-python -m Image_Authenticity_prediction experiment-two --xai-methods both
+uv run python -m Image_Authenticity_prediction experiment-two --xai-methods both
 ```
 
 ### 5. Compare XAI Maps
 
 ```bash
-python -m Image_Authenticity_prediction experiment-two --comparison-only
+uv run python -m Image_Authenticity_prediction experiment-two --comparison-only
 ```
 
 ### 6. Run Ensemble Strategies
 
 ```bash
-python -m Image_Authenticity_prediction experiment-three --strategy both
+uv run python -m Image_Authenticity_prediction experiment-three --strategy both
 ```
 
 ## 📚 Documentation Structure
 
-- **README.md**: Start here - project overview and quick start
-- **SETUP_GUIDE.md**: Detailed setup, imports, outputs, and troubleshooting
-- **QUICK_REFERENCE.md**: Quick command and import cheat sheet
-- **PROJECT_STRUCTURE.md**: This file - complete structure documentation
-- **TODO.md**: Current tasks and known issues
-- **EXPERIMENT\_\*\_TECHNICAL_REPORT.md**: Detailed experiment reports
+- **[README.md](../README.md)**: Start here - project overview and quick start
+- **[SETUP_GUIDE.md](SETUP_GUIDE.md)**: Detailed setup, imports, outputs, and troubleshooting
+- **[QUICK_REFERENCE.md](QUICK_REFERENCE.md)**: Quick command and import cheat sheet
+- **[PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md)**: This file - complete structure documentation
+- **[EXPERIMENT\_\*\_TECHNICAL_REPORT.md](../Image_Authenticity_prediction/main/Experiments/EXPERIMENT_1_TECHNICAL_REPORT.md)**: Detailed experiment reports
 
 ## 🔄 Data Flow
 
@@ -508,11 +511,11 @@ python -m Image_Authenticity_prediction experiment-three --strategy both
 
 ## 📞 Related Documentation
 
-- Setup instructions: `SETUP_GUIDE.md`
-- Quick commands: `QUICK_REFERENCE.md`
-- Project overview: `README.md`
-- Development tasks: `TODO.md`
-- Experiment results: `main/Experiments/EXPERIMENT_*_TECHNICAL_REPORT.md`
+- Setup instructions: [SETUP_GUIDE.md](SETUP_GUIDE.md)
+- Quick commands: [QUICK_REFERENCE.md](QUICK_REFERENCE.md)
+- Project overview: [README.md](../README.md)
+- Issue tracking: [issue-tracker.md](agents/issue-tracker.md)
+- Experiment results: `Image_Authenticity_prediction/main/Experiments/EXPERIMENT_*_TECHNICAL_REPORT.md`
 
 ---
 

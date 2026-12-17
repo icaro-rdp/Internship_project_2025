@@ -50,9 +50,9 @@ This research project investigates image authenticity prediction using multiple 
 Complete documentation for this project:
 
 - **[CONTEXT.md](CONTEXT.md)** - Canonical domain glossary and behavioral/modeling terminology
-- **[SETUP_GUIDE.md](SETUP_GUIDE.md)** - Setup instructions, dataset structure, import patterns, and troubleshooting
-- **[PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md)** - Detailed project architecture and module organization
-- **[QUICK_REFERENCE.md](QUICK_REFERENCE.md)** - Command reference and common operations
+- **[docs/SETUP_GUIDE.md](docs/SETUP_GUIDE.md)** - Setup instructions, dataset structure, import patterns, and troubleshooting
+- **[docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md)** - Detailed project architecture and module organization
+- **[docs/QUICK_REFERENCE.md](docs/QUICK_REFERENCE.md)** - Command reference and common operations
 - **[DATASET_EXCLUSIONS.md](Image_Authenticity_prediction/Dataset/AIGCIQA2023/DATASET_EXCLUSIONS.md)** - Dataset filtering criteria, prompt taxonomy, and reproduction manifest
 - **[docs/adr/](docs/adr/)** - Architecture Decision Records (ADRs 0001–0006)
 - **Technical Reports**:
@@ -65,7 +65,7 @@ Complete documentation for this project:
   - [Experiment 3: Ensembles & XAI Results](docs/experiments/experiment_3_ensembles_and_xai_results.md)
 - **Project Tracking**: Tracked via GitHub issues (see [docs/agents/issue-tracker.md](docs/agents/issue-tracker.md))
 
-**New to the project?** Start with [SETUP_GUIDE.md](SETUP_GUIDE.md) and [CONTEXT.md](CONTEXT.md).
+**New to the project?** Start with [docs/SETUP_GUIDE.md](docs/SETUP_GUIDE.md) and [CONTEXT.md](CONTEXT.md).
 
 ## 🚀 Quick Start
 
@@ -95,7 +95,7 @@ The dataset annotations and exclusion manifests are tracked directly in git unde
 To run visual training or evaluations, place the raw AIGCIQA2023 images into:
 `Image_Authenticity_prediction/Dataset/AIGCIQA2023/Image/allimg/`
 
-See [SETUP_GUIDE.md#git-ignored-directories](SETUP_GUIDE.md#-git-ignored-directories) for additional setup details.
+See [docs/SETUP_GUIDE.md#git-ignored-directories](docs/SETUP_GUIDE.md#-git-ignored-directories) for additional setup details.
 
 ## 💡 Usage
 
@@ -165,7 +165,7 @@ clip_model = CLIPViTAuthenticityPredictor(freeze_backbone=True)
 
 **For detailed usage, see:**
 
-- [QUICK_REFERENCE.md](QUICK_REFERENCE.md) - CLI commands, imports, and code snippets
+- [docs/QUICK_REFERENCE.md](docs/QUICK_REFERENCE.md) - CLI commands, imports, and code snippets
 - [EXPERIMENT_1_TECHNICAL_REPORT.md](Image_Authenticity_prediction/main/Experiments/EXPERIMENT_1_TECHNICAL_REPORT.md) - Experiment 1 details
 - [EXPERIMENT_2_TECHNICAL_REPORT.md](Image_Authenticity_prediction/main/Experiments/EXPERIMENT_2_TECHNICAL_REPORT.md) - Experiment 2 details
 - [EXPERIMENT_3_TECHNICAL_REPORT.md](Image_Authenticity_prediction/main/Experiments/EXPERIMENT_3_TECHNICAL_REPORT.md) - Experiment 3 details

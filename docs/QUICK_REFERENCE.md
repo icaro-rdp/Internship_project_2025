@@ -17,10 +17,10 @@ Quick cheat sheet for common commands, imports, and configurations.
 
 ```bash
 # Basic training
-python -m Image_Authenticity_prediction train --model vgg16
+uv run python -m Image_Authenticity_prediction train --model vgg16
 
 # With custom parameters
-python -m Image_Authenticity_prediction train \
+uv run python -m Image_Authenticity_prediction train \
     --model resnet152 \
     --epochs 500 \
     --patience 15 \
@@ -28,22 +28,22 @@ python -m Image_Authenticity_prediction train \
     --freeze-backbone
 
 # Save and plot training history
-python -m Image_Authenticity_prediction train --model vgg16 --plot
+uv run python -m Image_Authenticity_prediction train --model vgg16 --plot
 
 # Train without freezing backbone (fine-tune entire model)
-python -m Image_Authenticity_prediction train --model densenet161 --no-freeze-backbone
+uv run python -m Image_Authenticity_prediction train --model densenet161 --no-freeze-backbone
 ```
 
 ### Evaluating Models
 
 ```bash
 # Basic evaluation
-python -m Image_Authenticity_prediction evaluate \
+uv run python -m Image_Authenticity_prediction evaluate \
     --model vgg16 \
     --weights Outputs/Experiment_1_variants/Weights/vgg16_best.pth
 
 # Evaluate with different model
-python -m Image_Authenticity_prediction evaluate \
+uv run python -m Image_Authenticity_prediction evaluate \
     --model resnet152 \
     --weights Outputs/Experiment_1_variants/Weights/resnet152_exp1_orig.pth
 ```
@@ -52,28 +52,28 @@ python -m Image_Authenticity_prediction evaluate \
 
 ```bash
 # Complete pipeline for all models
-python -m Image_Authenticity_prediction experiment-one --train --prune --test
+uv run python -m Image_Authenticity_prediction experiment-one --train --prune --test
 
 # Train only
-python -m Image_Authenticity_prediction experiment-one --train
+uv run python -m Image_Authenticity_prediction experiment-one --train
 
 # Train specific models only
-python -m Image_Authenticity_prediction experiment-one --train --models vgg16 resnet152
+uv run python -m Image_Authenticity_prediction experiment-one --train --models vgg16 resnet152
 
 # Pruning only (requires pre-trained weights)
-python -m Image_Authenticity_prediction experiment-one --prune
+uv run python -m Image_Authenticity_prediction experiment-one --prune
 
 # Pruning with specific method
-python -m Image_Authenticity_prediction experiment-one --prune --pruning-method greedy
+uv run python -m Image_Authenticity_prediction experiment-one --prune --pruning-method greedy
 
 # Pruning with custom threshold
-python -m Image_Authenticity_prediction experiment-one --prune --threshold 0.5
+uv run python -m Image_Authenticity_prediction experiment-one --prune --threshold 0.5
 
 # Testing only (requires trained models)
-python -m Image_Authenticity_prediction experiment-one --test
+uv run python -m Image_Authenticity_prediction experiment-one --test
 
 # Full pipeline for specific models with both pruning methods
-python -m Image_Authenticity_prediction experiment-one \
+uv run python -m Image_Authenticity_prediction experiment-one \
     --train --prune --test \
     --models vgg16 vgg19 resnet152 \
     --pruning-method both
@@ -83,44 +83,44 @@ python -m Image_Authenticity_prediction experiment-one \
 
 ```bash
 # Generate both GradCAM and MPM heatmaps for all models
-python -m Image_Authenticity_prediction experiment-two --xai-methods both
+uv run python -m Image_Authenticity_prediction experiment-two --xai-methods both
 
 # Generate GradCAM only
-python -m Image_Authenticity_prediction experiment-two --xai-methods gradcam
+uv run python -m Image_Authenticity_prediction experiment-two --xai-methods gradcam
 
 # Generate MPM only
-python -m Image_Authenticity_prediction experiment-two --xai-methods mpm
+uv run python -m Image_Authenticity_prediction experiment-two --xai-methods mpm
 
 # Generate for specific models
-python -m Image_Authenticity_prediction experiment-two \
+uv run python -m Image_Authenticity_prediction experiment-two \
     --xai-methods both \
     --models vgg16 resnet152 densenet161
 
 # Generate for baseline variants only
-python -m Image_Authenticity_prediction experiment-two \
+uv run python -m Image_Authenticity_prediction experiment-two \
     --xai-methods both \
     --variants base
 
 # Run comparison analysis only (requires pre-generated heatmaps)
-python -m Image_Authenticity_prediction experiment-two --comparison-only
+uv run python -m Image_Authenticity_prediction experiment-two --comparison-only
 
 # Compare between model architectures
-python -m Image_Authenticity_prediction experiment-two --comparison-only \
+uv run python -m Image_Authenticity_prediction experiment-two --comparison-only \
     --comparison-kinds between_model_architectures \
     --comparison-metrics correlation ssim
 
 # Compare within model variants (original vs pruned)
-python -m Image_Authenticity_prediction experiment-two --comparison-only \
+uv run python -m Image_Authenticity_prediction experiment-two --comparison-only \
     --comparison-kinds within_model_variants \
     --comparison-metrics correlation rmse
 
 # Compare across XAI methods (GradCAM vs MPM)
-python -m Image_Authenticity_prediction experiment-two --comparison-only \
+uv run python -m Image_Authenticity_prediction experiment-two --comparison-only \
     --comparison-kinds cross_methods \
     --comparison-metrics correlation
 
 # Multiple comparison types with multiple metrics
-python -m Image_Authenticity_prediction experiment-two --comparison-only \
+uv run python -m Image_Authenticity_prediction experiment-two --comparison-only \
     --comparison-kinds between_model_architectures within_model_variants cross_methods \
     --comparison-metrics correlation ssim rmse scc
 ```
@@ -129,31 +129,31 @@ python -m Image_Authenticity_prediction experiment-two --comparison-only \
 
 ```bash
 # Run both bagging and stacking ensemble strategies
-python -m Image_Authenticity_prediction experiment-three --strategy both
+uv run python -m Image_Authenticity_prediction experiment-three --strategy both
 
 # Run bagging only
-python -m Image_Authenticity_prediction experiment-three --strategy bagging
+uv run python -m Image_Authenticity_prediction experiment-three --strategy bagging
 
 # Run stacking only
-python -m Image_Authenticity_prediction experiment-three --strategy stacking
+uv run python -m Image_Authenticity_prediction experiment-three --strategy stacking
 
 # Ensemble with specific models only
-python -m Image_Authenticity_prediction experiment-three \
+uv run python -m Image_Authenticity_prediction experiment-three \
     --models vgg16 resnet152 densenet161 \
     --strategy both
 
 # Train ensemble without evaluation
-python -m Image_Authenticity_prediction experiment-three \
+uv run python -m Image_Authenticity_prediction experiment-three \
     --strategy both \
     --no-evaluate
 
 # Evaluate without training (requires pre-trained ensemble models)
-python -m Image_Authenticity_prediction experiment-three \
+uv run python -m Image_Authenticity_prediction experiment-three \
     --strategy both \
     --no-train
 
 # Train, evaluate, and save results
-python -m Image_Authenticity_prediction experiment-three \
+uv run python -m Image_Authenticity_prediction experiment-three \
     --strategy both \
     --train \
     --evaluate \
@@ -167,24 +167,24 @@ python -m Image_Authenticity_prediction experiment-three \
 # under ``main/Experiments/tmp_Outputs/Experiment_3_ensemble/Heatmaps``.
 
 # Generate bagging heatmaps only
-python -m Image_Authenticity_prediction experiment-three --strategy bagging --heatmaps
+uv run python -m Image_Authenticity_prediction experiment-three --strategy bagging --heatmaps
 
 # Generate both bagging and stacking maps
-python -m Image_Authenticity_prediction experiment-three --strategy both --heatmaps
+uv run python -m Image_Authenticity_prediction experiment-three --strategy both --heatmaps
 ```
 
 ### Get Help
 
 ```bash
 # General help
-python -m Image_Authenticity_prediction --help
+uv run python -m Image_Authenticity_prediction --help
 
 # Help for specific command
-python -m Image_Authenticity_prediction train --help
-python -m Image_Authenticity_prediction evaluate --help
-python -m Image_Authenticity_prediction experiment-one --help
-python -m Image_Authenticity_prediction experiment-two --help
-python -m Image_Authenticity_prediction experiment-three --help
+uv run python -m Image_Authenticity_prediction train --help
+uv run python -m Image_Authenticity_prediction evaluate --help
+uv run python -m Image_Authenticity_prediction experiment-one --help
+uv run python -m Image_Authenticity_prediction experiment-two --help
+uv run python -m Image_Authenticity_prediction experiment-three --help
 ```
 
 ## 📦 Quick Imports
@@ -328,9 +328,9 @@ for name, module in model.named_modules():
 
 | File Type     | Location                                          | Description                                          |
 | ------------- | ------------------------------------------------- | ---------------------------------------------------- |
-| Dataset CSV   | `Dataset/AIGCIQA2023/real_images_annotations.csv` | Aggregated image annotations and authenticity scores |
-| Images        | `Dataset/AIGCIQA2023/Image/`                      | Actual image files                                   |
-| Single Scores | `Dataset/Single_score/`                           | 25 CSV files with individual participant scores      |
+| Dataset CSV   | `Image_Authenticity_prediction/Dataset/AIGCIQA2023/real_images_annotations.csv` | Aggregated image annotations and authenticity scores |
+| Images        | `Image_Authenticity_prediction/Dataset/AIGCIQA2023/Image/allimg/`               | Actual image files                                   |
+| Single Scores | `Image_Authenticity_prediction/Dataset/Single_score/`                           | 25 CSV files with individual participant scores      |
 
 ### Output Files
 
@@ -563,12 +563,12 @@ debug("Batch 10/100 processed")    # Gray
 
 ```bash
 # Check if dataset exists
-ls Dataset/AIGCIQA2023/
-ls Dataset/Single_score/
+ls Image_Authenticity_prediction/Dataset/AIGCIQA2023/
+ls Image_Authenticity_prediction/Dataset/Single_score/
 
 # AIGCIQA2023 should show:
 # - real_images_annotations.csv
-# - Image/ folder
+# - Image/allimg/ folder (gitignored raw images)
 
 # Single_score should show:
 # - 25 participant CSV files
@@ -597,12 +597,12 @@ except ImportError as e:
 
 ## 📚 Related Documentation
 
-- **SETUP_GUIDE.md**: Detailed setup, imports, outputs, troubleshooting
-- **PROJECT_STRUCTURE.md**: Complete project structure documentation
-- **README.md**: Project overview and installation
-- **TODO.md**: Current tasks and known issues
+- **[SETUP_GUIDE.md](SETUP_GUIDE.md)**: Detailed setup, imports, outputs, troubleshooting
+- **[PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md)**: Complete project structure documentation
+- **[README.md](../README.md)**: Project overview and installation
+- **[issue-tracker.md](agents/issue-tracker.md)**: Project tracking via GitHub issues
 
 ---
 
-**Last Updated**: January 5, 2026  
-**Maintainer**: Icaro Redepaolini ([github.com/icaro-rdp](https://github.com/icaro-rdp))
+**Last Updated**: Dec 2026  
+**Maintainer**: Icaro Re Depaolini ([github.com/icaro-rdp](https://github.com/icaro-rdp))

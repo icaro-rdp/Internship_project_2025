@@ -19,23 +19,23 @@ A comprehensive guide to setting up and using the Image Authenticity Prediction 
 
 **New to the project?** Follow these steps to get everything set up and running.
 
-### Step 1: Install PyTorch and Dependencies
+### Step 1: Install Dependencies with `uv`
+
+This project uses **[uv](https://docs.astral.sh/uv/)** with Python 3.12+ (`pyproject.toml` and `uv.lock`):
 
 ```bash
-# Install PyTorch with CUDA support (recommended for GPU training)
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+# Install all project dependencies into the managed virtual environment
+uv sync
 
-# Or CPU-only (slower):
-pip install torch torchvision torchaudio
-
-# Install other dependencies
-pip install -r requirements.txt
+# Optional: include Jupyter notebook extras
+uv sync --extra jupyter
 ```
 
-**What to install:**
+**Core dependencies include:**
 
-- pandas, pillow, numpy, matplotlib, tqdm
-- scipy, scikit-learn, scikit-image, seaborn, opencv-python
+- `torch`, `torchvision`, `transformers`
+- `pandas`, `pillow`, `numpy`, `matplotlib`, `tqdm`
+- `scipy`, `scikit-learn`, `scikit-image`, `seaborn`, `pyarrow`
 
 ### Step 2: Understand the Project Structure
 
@@ -55,26 +55,26 @@ This project has a main package `Image_Authenticity_prediction/` with:
 
 ### Step 3: Set Up Your Dataset
 
-Create the dataset directory structure:
+Create the local image directory structure:
 
 ```bash
 # From project root
-mkdir -p Dataset/AIGCIQA2023/Image Dataset/Single_score
+mkdir -p Image_Authenticity_prediction/Dataset/AIGCIQA2023/Image/allimg Image_Authenticity_prediction/Dataset/Single_score
 
-# Download dataset files (ask authors or check terabox link in docs)
-# Place in:
-# - Dataset/AIGCIQA2023/real_images_annotations.csv
-# - Dataset/AIGCIQA2023/Image/ (image files)
-# - Dataset/Single_score/ (25 participant CSV files)
+# Place raw images and optional participant scores in:
+# - Image_Authenticity_prediction/Dataset/AIGCIQA2023/real_images_annotations.csv (already tracked in git)
+# - Image_Authenticity_prediction/Dataset/AIGCIQA2023/Image/allimg/ (image files)
+# - Image_Authenticity_prediction/Dataset/Single_score/ (25 participant CSV files)
 ```
 
 **Dataset structure needed:**
 
 ```
-Dataset/
+Image_Authenticity_prediction/Dataset/
 ├── AIGCIQA2023/
-│   ├── real_images_annotations.csv    # Required: image paths and scores
-│   └── Image/                         # Required: image files (0.png, 1.png, etc.)
+│   ├── real_images_annotations.csv    # Tracked in git: image paths and scores
+│   └── Image/
+│       └── allimg/                    # Required locally: image files (0.png, 1.png, etc.)
 └── Single_score/                      # Optional: for noise ceiling calculation
     ├── participant_01.csv
     ├── participant_02.csv
@@ -90,15 +90,15 @@ The CLI provides simple commands without writing code:
 cd /path/to/Internship_project_2025
 
 # Train a single model
-python -m Image_Authenticity_prediction train --model vgg16 --epochs 50
+uv run python -m Image_Authenticity_prediction train --model vgg16 --epochs 50
 
 # Evaluate a trained model
-python -m Image_Authenticity_prediction evaluate \
+uv run python -m Image_Authenticity_prediction evaluate \
     --model vgg16 \
     --weights Outputs/Experiment_1_variants/Weights/vgg16_best.pth
 
 # Run complete experiment pipeline
-python -m Image_Authenticity_prediction experiment-one --train --prune --test
+uv run python -m Image_Authenticity_prediction experiment-one --train --prune --test
 ```
 
 **See [QUICK_REFERENCE.md](QUICK_REFERENCE.md) for all CLI commands.**
@@ -153,26 +153,27 @@ torch.save(best_model.state_dict(), 'Outputs/my_model.pth')
 The Image Authenticity Prediction project follows a hierarchical module structure:
 
 ```text
-Image_Authenticity_prediction/
-├── __main__.py                    # CLI entry point
-├── requirements.txt               # Python dependencies
+Internship_project_2025/
+├── pyproject.toml                 # Project metadata and uv dependencies
+├── uv.lock                        # Locked dependency graph
 ├── README.md                      # Project overview
-├── SETUP_GUIDE.md                 # This file
-├── TODO.md                        # Development tasks
-├── PROJECT_STRUCTURE.md           # Detailed structure documentation
-├── QUICK_REFERENCE.md             # Quick reference guide
+├── CONTEXT.md                     # Canonical domain glossary
+├── AGENTS.md                      # Agent instructions
+├── docs/                          # Project documentation
+│   ├── SETUP_GUIDE.md             # This file
+│   ├── PROJECT_STRUCTURE.md       # Detailed structure documentation
+│   ├── QUICK_REFERENCE.md         # Quick reference guide
+│   ├── adr/                       # Architecture Decision Records
+│   ├── agents/                    # Agent skill guidelines
+│   └── experiments/               # Experiment results summaries
 │
-├── Dataset/                       # ⚠️ GITIGNORED - User must create
-│   ├── AIGCIQA2023/              # Main dataset location
-│   │   ├── real_images_annotations.csv
-│   │   └── Image/                # Images folder
-│   │       ├── 0.png
-│   │       ├── 1.png
-│   │       └── ...
-│   └── Single_score/             # Single participant scores (25 CSV files)
-│       ├── participant_01.csv
-│       ├── participant_02.csv
-│       └── ...
+└── Image_Authenticity_prediction/
+    ├── __main__.py                # CLI entry point
+    ├── Dataset/                   # Annotations tracked; Image/ and Single_score/ gitignored
+    │   ├── AIGCIQA2023/
+    │   │   ├── real_images_annotations.csv
+    │   │   └── Image/allimg/      # Local image files (gitignored)
+    │   └── Single_score/          # Local participant scores (gitignored)
 │
 ├── main/                          # Core package
 │   ├── __init__.py               # Package initialization
@@ -321,7 +322,7 @@ Dataset/
 - Image path (column index 3)
 - Authenticity score (column index 1)
 
-The code in [data.py](Image_Authenticity_prediction/main/data.py) automatically resolves paths relative to the project root, so CSV paths like `./Dataset/AIGCIQA2023/image.jpg` will work correctly.
+The code in [data.py](../Image_Authenticity_prediction/main/data.py) automatically resolves paths relative to the project root, so CSV paths like `./Dataset/AIGCIQA2023/image.jpg` will work correctly.
 
 ### 2. Output Directories
 
@@ -350,7 +351,7 @@ Understanding how the application generates and stores outputs:
 
 ### Training Outputs
 
-**Generated by**: [train.py](Image_Authenticity_prediction/main/train.py) `train_model()` function
+**Generated by**: [train.py](../Image_Authenticity_prediction/main/train.py) `train_model()` function
 
 **Location**: Specified when saving model (typically `Outputs/Experiment_1_variants/Weights/`)
 
@@ -375,7 +376,7 @@ torch.save(best_model.state_dict(), 'Outputs/Experiment_1_variants/Weights/model
 
 ### Pruning Outputs
 
-**Generated by**: [pruning.py](Image_Authenticity_prediction/main/Utils/pruning.py) `FeatureMapsPruner` class
+**Generated by**: [pruning.py](../Image_Authenticity_prediction/main/Utils/pruning.py) `FeatureMapsPruner` class
 
 **Location**: `Outputs/Experiment_1_variants/Ranking_arrays/`
 
@@ -399,7 +400,7 @@ results = pruner.greedy_pruning(save_path='Outputs/.../Weights/pruned_model.pth'
 
 ### Explainability Outputs
 
-**Generated by**: [explainability.py](Image_Authenticity_prediction/main/Utils/explainability.py) - `GradCAM` and `MultiscalePixelMasking`
+**Generated by**: [explainability.py](../Image_Authenticity_prediction/main/Utils/explainability.py) - `GradCAM` and `MultiscalePixelMasking`
 
 **Location**: `Outputs/Experiment_2_variants/XAI_Maps/`
 
@@ -423,7 +424,7 @@ saliency_map = mpm.generate_saliency_map(image_tensor)
 
 ### Experiment Outputs
 
-**Experiment 1** ([experiment_one.py](Image_Authenticity_prediction/main/Experiments/experiment_one.py)):
+**Experiment 1** ([experiment_one.py](../Image_Authenticity_prediction/main/Experiments/experiment_one.py)):
 
 - Trains all 6 models (VGG16, VGG19, ResNet152, DenseNet161, EfficientNetB3, BarlowTwins)
 - Saves weights to `Outputs/Experiment_1_variants/Weights/`
@@ -431,7 +432,7 @@ saliency_map = mpm.generate_saliency_map(image_tensor)
 - Performs greedy pruning and saves pruned models
 - Generates test results with MSE, RMSE, PLCC, SRCC metrics
 
-**Experiment 2** ([experiment_two.py](Image_Authenticity_prediction/main/Experiments/experiment_two.py)):
+**Experiment 2** ([experiment_two.py](../Image_Authenticity_prediction/main/Experiments/experiment_two.py)):
 
 - Loads trained models from Experiment 1
 - Generates GradCAM and Multiscale Pixel Masking maps
@@ -439,7 +440,7 @@ saliency_map = mpm.generate_saliency_map(image_tensor)
 - Creates similarity matrices and distribution plots
 - Saves all outputs to `Outputs/Experiment_2_variants/`
 
-**Experiment 3** ([experiment_three.py](Image_Authenticity_prediction/main/Experiments/experiment_three.py)) - WIP:
+**Experiment 3** ([experiment_three.py](../Image_Authenticity_prediction/main/Experiments/experiment_three.py)):
 
 - Implements ensemble strategies (bagging and stacking)
 - Loads base models and trains meta-learners
@@ -548,19 +549,19 @@ from ..train import train_model, test_model
 The CLI provides a convenient way to run common tasks without writing scripts:
 
 ```bash
-# From the parent directory of Image_Authenticity_prediction
-cd /path/to/parent/directory
-python -m Image_Authenticity_prediction train --model vgg16 --epochs 50
+# From the project root directory
+cd /path/to/Internship_project_2025
+uv run python -m Image_Authenticity_prediction train --model vgg16 --epochs 50
 
 # Evaluate a trained model
-python -m Image_Authenticity_prediction evaluate \
+uv run python -m Image_Authenticity_prediction evaluate \
     --model vgg16 \
     --weights Outputs/Experiment_1_variants/Weights/vgg16_best.pth
 
 # Run experiments
-python -m Image_Authenticity_prediction experiment-one --train --test
-python -m Image_Authenticity_prediction experiment-two --models vgg16 resnet152
-python -m Image_Authenticity_prediction experiment-three --strategy both
+uv run python -m Image_Authenticity_prediction experiment-one --train --test
+uv run python -m Image_Authenticity_prediction experiment-two --models vgg16 resnet152
+uv run python -m Image_Authenticity_prediction experiment-three --strategy both
 ```
 
 ## 📤 Module Exports
@@ -826,7 +827,7 @@ print(f"Pruned performance: {results['pruned_performance']}")
 
 ```bash
 # Train a model
-python -m Image_Authenticity_prediction train \
+uv run python -m Image_Authenticity_prediction train \
     --model resnet152 \
     --epochs 500 \
     --patience 15 \
@@ -834,14 +835,14 @@ python -m Image_Authenticity_prediction train \
     --freeze-backbone
 
 # Evaluate a model
-python -m Image_Authenticity_prediction evaluate \
+uv run python -m Image_Authenticity_prediction evaluate \
     --model resnet152 \
     --weights Outputs/Experiment_1_variants/Weights/resnet152_best.pth
 
 # Run complete experiments
-python -m Image_Authenticity_prediction experiment-one --train --prune --test
-python -m Image_Authenticity_prediction experiment-two
-python -m Image_Authenticity_prediction experiment-three --strategy stacking
+uv run python -m Image_Authenticity_prediction experiment-one --train --prune --test
+uv run python -m Image_Authenticity_prediction experiment-two
+uv run python -m Image_Authenticity_prediction experiment-three --strategy stacking
 ```
 
 ## 🔧 Troubleshooting
@@ -875,7 +876,7 @@ python -m Image_Authenticity_prediction experiment-three --strategy stacking
    ls Image_Authenticity_prediction/Dataset/AIGCIQA2023/
    # Should show: real_images_annotations.csv and image files
    ```
-2. **Check CSV paths**: The `ImageAuthenticityDataset` in [data.py](Image_Authenticity_prediction/main/data.py) expects paths relative to project root
+2. **Check CSV paths**: The `ImageAuthenticityDataset` in [data.py](../Image_Authenticity_prediction/main/data.py) expects paths relative to project root
 3. **Verify CSV format**: Column 3 should contain image paths, column 1 should contain authenticity scores
 4. **Check file permissions**: Ensure you have read access to the dataset directory
 
@@ -891,7 +892,7 @@ python -m Image_Authenticity_prediction experiment-three --strategy stacking
    print(torch.cuda.is_available())  # Should be True
    print(torch.cuda.get_device_name(0))
    ```
-2. **Reduce batch size**: Lower `BATCH_SIZE` in [data.py](Image_Authenticity_prediction/main/data.py) from 64 to 32 or 16
+2. **Reduce batch size**: Lower `BATCH_SIZE` in [data.py](../Image_Authenticity_prediction/main/data.py) from 64 to 32 or 16
 3. **Use CPU**: Set `device='cpu'` in training/evaluation calls (much slower)
 4. **Clear GPU memory**:
    ```python
@@ -994,7 +995,7 @@ The CLI handles paths automatically and is more convenient than writing scripts:
 
 ```bash
 # Much easier than writing a training script
-python -m Image_Authenticity_prediction train --model vgg16 --epochs 50
+uv run python -m Image_Authenticity_prediction train --model vgg16 --epochs 50
 ```
 
 ### 4. Leverage Pre-configured Datasets
@@ -1044,20 +1045,20 @@ debug("Batch 10/100")         # Gray, for debug info
 
 ## 📚 Additional Resources
 
-- **[README.md](README.md)**: Project overview and quick start
+- **[README.md](../README.md)**: Project overview and quick start
 - **[PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md)**: Detailed project structure
 - **[QUICK_REFERENCE.md](QUICK_REFERENCE.md)**: Quick reference guide
-- **[TODO.md](TODO.md)**: Current development tasks and known issues
-- **[EXPERIMENT_1_TECHNICAL_REPORT.md](Image_Authenticity_prediction/main/Experiments/EXPERIMENT_1_TECHNICAL_REPORT.md)**: Detailed report on Experiment 1
-- **[EXPERIMENT_2_TECHNICAL_REPORT.md](Image_Authenticity_prediction/main/Experiments/EXPERIMENT_2_TECHNICAL_REPORT.md)**: Detailed report on Experiment 2
-- **[EXPERIMENT_3_TECHNICAL_REPORT.md](Image_Authenticity_prediction/main/Experiments/EXPERIMENT_3_TECHNICAL_REPORT.md)**: Detailed report on Experiment 3 (ensemble methods)
+- **[issue-tracker.md](agents/issue-tracker.md)**: Project tracking via GitHub issues
+- **[EXPERIMENT_1_TECHNICAL_REPORT.md](../Image_Authenticity_prediction/main/Experiments/EXPERIMENT_1_TECHNICAL_REPORT.md)**: Detailed report on Experiment 1
+- **[EXPERIMENT_2_TECHNICAL_REPORT.md](../Image_Authenticity_prediction/main/Experiments/EXPERIMENT_2_TECHNICAL_REPORT.md)**: Detailed report on Experiment 2
+- **[EXPERIMENT_3_TECHNICAL_REPORT.md](../Image_Authenticity_prediction/main/Experiments/EXPERIMENT_3_TECHNICAL_REPORT.md)**: Detailed report on Experiment 3 (ensemble methods)
 
 ## 🆘 Getting Help
 
 1. **Check this guide** for setup and import issues
-2. **Review the README.md** for usage examples and available models
-3. **Check TODO.md** for known limitations and planned features
-4. **Examine experiment code** in `main/Experiments/` for real-world usage patterns
+2. **Review [README.md](../README.md)** for usage examples and available models
+3. **Check GitHub issues** (see [issue-tracker.md](agents/issue-tracker.md)) for open tasks
+4. **Examine experiment code** in `Image_Authenticity_prediction/main/Experiments/` for real-world usage patterns
 5. **Contact project maintainer**: [github.com/icaro-rdp](https://github.com/icaro-rdp)
 
 ## 🎯 Next Steps
@@ -1082,15 +1083,15 @@ After setting up the project:
 3. **Run a quick training test**:
 
    ```bash
-   python -m Image_Authenticity_prediction train --model vgg16 --epochs 2
+   uv run python -m Image_Authenticity_prediction train --model vgg16 --epochs 2
    ```
 
 4. **Explore experiments**:
    ```bash
-   python -m Image_Authenticity_prediction experiment-one --help
+   uv run python -m Image_Authenticity_prediction experiment-one --help
    ```
 
 ---
 
-**Last Updated**: January 5, 2026  
-**Maintainer**: Icaro Redepauolini ([github.com/icaro-rdp](https://github.com/icaro-rdp))
+**Last Updated**: Dec 2026  
+**Maintainer**: Icaro Re Depaolini ([github.com/icaro-rdp](https://github.com/icaro-rdp))
