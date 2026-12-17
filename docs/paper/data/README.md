@@ -1,4 +1,4 @@
-# Paper Results Store (`Outputs/paper/data/`)
+# Paper Results Store (`docs/paper/data/`)
 
 Version-controlled Parquet tables containing the quantitative results reported in the manuscript (ADR-0006). Heavy artifacts (model checkpoints, per-variant `(273, 224, 224)` `.npy` attribution maps, and individual participant `Single_scores/` files) remain on compute hosts.
 

@@ -128,13 +128,13 @@ uv run python -m Image_Authenticity_prediction noise-ceiling --n-splits 20
 
 ### Reproducing Paper Figures & Tables
 
-All quantitative manuscript results are stored as tidy Parquet tables under [`Outputs/paper/data/`](Outputs/paper/data/) (ADR-0006), allowing all non-image figures and all LaTeX tables to be regenerated locally without model checkpoints or raw participant files:
+All quantitative manuscript results are stored as tidy Parquet tables under [`docs/paper/data/`](docs/paper/data/) (ADR-0006), allowing all non-image figures and all LaTeX tables to be regenerated locally without model checkpoints or raw participant files:
 
 ```bash
-# Generate all manuscript LaTeX tables into Outputs/paper/tables/
+# Generate all manuscript LaTeX tables into docs/paper/tables/
 uv run python scripts/python/tables/generate_paper_tables.py
 
-# Regenerate quantitative paper figures into Outputs/paper/figures/
+# Regenerate quantitative paper figures into docs/paper/figures/
 uv run python scripts/python/figures/generate_experiment_two_pipeline_image.py
 uv run python scripts/python/figures/plot_auth_quality.py
 uv run python scripts/python/figures/generate_exp1_exp3_performance_figure.py

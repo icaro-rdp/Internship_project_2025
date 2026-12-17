@@ -17,7 +17,7 @@ from matplotlib.figure import Figure
 logger = logging.getLogger(__name__)
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
-PAPER_OUTPUT_ROOT = REPO_ROOT / "Outputs" / "paper"
+PAPER_OUTPUT_ROOT = REPO_ROOT / "docs" / "paper"
 PAPER_DATA_DIR = PAPER_OUTPUT_ROOT / "data"
 PAPER_FIGURES_DIR = PAPER_OUTPUT_ROOT / "figures"
 PAPER_TABLES_DIR = PAPER_OUTPUT_ROOT / "tables"

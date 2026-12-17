@@ -42,13 +42,8 @@ ENV/
 *.swp
 *.swo
 
-# Output directories (track only curated paper artifacts under Outputs/paper/)
-Outputs/*
-!Outputs/paper/
-Outputs/paper/*
-!Outputs/paper/data/
-!Outputs/paper/figures/
-!Outputs/paper/tables/
+# Output directories
+Outputs/
 **/main/Experiments/Outputs/
 scripts/benchmarks/
 tmp_Outputs/

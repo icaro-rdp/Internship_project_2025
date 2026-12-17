@@ -17,12 +17,12 @@ Internship_project_2025/
 │   ├── PROJECT_STRUCTURE.md       # This file
 │   ├── adr/                       # Architecture Decision Records
 │   ├── agents/                    # Agent skill guidelines
-│   └── experiments/               # Experiment results summaries
-├── Outputs/                       # 🚫 GITIGNORED (except Outputs/paper/{data,figures,tables}/)
-│   ├── paper/                     # ✅ Git-synced paper artifacts (ADR-0006)
-│   │   ├── data/                  # Tidy Parquet result tables
-│   │   ├── figures/               # Reproducible manuscript PDFs
-│   │   └── tables/                # Generated booktabs LaTeX tables
+│   ├── experiments/               # Experiment results summaries
+│   └── paper/                     # ✅ Git-synced paper artifacts (ADR-0006)
+│       ├── data/                  # Tidy Parquet result tables
+│       ├── figures/               # Reproducible manuscript PDFs
+│       └── tables/                # Generated booktabs LaTeX tables
+├── Outputs/                       # 🚫 GITIGNORED (local / compute-host outputs)
 │   ├── Experiment_1_variants/     # From experiment_one.py (compute host only)
 │   │   ├── Weights/              # Trained model weights (.pth)
 │   │   ├── Ranking_arrays/       # Feature importance (.npy)
@@ -350,8 +350,8 @@ The `.gitignore` file excludes the following:
 
 **Patterns**:
 
-- `*/main/Experiments/Outputs/*`
-- `Image_Authenticity_prediction/main/Experiments/Outputs`
+- `Outputs/`
+- `**/main/Experiments/Outputs/`
 - `Models/*/Weights`
 - `Models/*/Ranking_arrays`
 - `Models/*/saliency_experiment_outputs/*`

@@ -8,7 +8,7 @@ Runs in two modes:
    CSV staging files when ``--staging-dir`` is given on hosts without
    ``pyarrow``).
 2. ``from-staging``: Converts intermediate CSV staging files into compressed
-   Parquet files under ``Outputs/paper/data/``.
+   Parquet files under ``docs/paper/data/``.
 """
 
 from __future__ import annotations
@@ -37,11 +37,12 @@ from Image_Authenticity_prediction.main.Utils.comparisons import (
     top_percent_iou,
     uniform_heatmaps,
 )
+from Image_Authenticity_prediction.main.Utils.paper_style import PAPER_DATA_DIR
 
 logger = logging.getLogger(__name__)
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
-DEFAULT_OUTPUT_DIR = REPO_ROOT / "Outputs" / "paper" / "data"
+DEFAULT_OUTPUT_DIR = PAPER_DATA_DIR
 DEFAULT_DATASET_DIR = (
     REPO_ROOT / "Image_Authenticity_prediction" / "Dataset" / "AIGCIQA2023"
 )
