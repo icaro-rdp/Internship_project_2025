@@ -40,7 +40,9 @@ ENV/
 Outputs/*
 !Outputs/paper/
 Outputs/paper/*
+!Outputs/paper/data/
 !Outputs/paper/figures/
+!Outputs/paper/tables/
 */main/Experiments/Outputs/*
 Image_Authenticity_prediction/main/Experiments/Outputs
 Outputs/benchmark*.json
