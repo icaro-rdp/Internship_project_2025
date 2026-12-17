@@ -3,7 +3,7 @@
 **Date:** November 10, 2026  
 **Status:** Completed (Unpruned 7-Architecture Pipeline on $N = 273$ Global Test Images)  
 **Resolves / Updates:** GitHub Issues #8, #14, #15, #16, #17, #18  
-**Core Modules:** `Image_Authenticity_prediction/main/Experiments/experiment_two.py`, `Image_Authenticity_prediction/main/Utils/explainability.py`, `Image_Authenticity_prediction/main/Utils/comparisons.py`, `scripts/python/reproduce_agreement_figures.py`
+**Core Modules:** `Image_Authenticity_prediction/main/Experiments/experiment_two.py`, `Image_Authenticity_prediction/main/Utils/explainability.py`, `Image_Authenticity_prediction/main/Utils/comparisons.py`, `scripts/python/figures/reproduce_agreement_figures.py`
 
 ---
 
@@ -224,7 +224,7 @@ Pearson correlation $r$ across the $N = 273$ index-aligned held-out test stimuli
 
 ## 7. Across-Architecture Stimulus Agreement Rankings (Issue #18)
 
-Generated via `uv run scripts/python/reproduce_agreement_figures.py` across all 7 architectural prototypes on the 273 test images:
+Generated via `uv run python scripts/python/figures/reproduce_agreement_figures.py` across all 7 architectural prototypes on the 273 test images:
 
 | Method | Mean Stimulus Agreement $\pm$ SD | Highest-Agreement Stimulus (Rank 1) | Lowest-Agreement Stimulus (Rank 273) | Ranking CSV Path |
 | :--- | :---: | :--- | :--- | :--- |

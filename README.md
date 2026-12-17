@@ -54,7 +54,7 @@ Complete documentation for this project:
 - **[PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md)** - Detailed project architecture and module organization
 - **[QUICK_REFERENCE.md](QUICK_REFERENCE.md)** - Command reference and common operations
 - **[DATASET_EXCLUSIONS.md](Image_Authenticity_prediction/Dataset/AIGCIQA2023/DATASET_EXCLUSIONS.md)** - Dataset filtering criteria, prompt taxonomy, and reproduction manifest
-- **[docs/adr/](docs/adr/)** - Architecture Decision Records (ADRs 0001–0005)
+- **[docs/adr/](docs/adr/)** - Architecture Decision Records (ADRs 0001–0006)
 - **Technical Reports**:
   - [EXPERIMENT_1_TECHNICAL_REPORT.md](Image_Authenticity_prediction/main/Experiments/EXPERIMENT_1_TECHNICAL_REPORT.md) - Training, pruning, and evaluation
   - [EXPERIMENT_2_TECHNICAL_REPORT.md](Image_Authenticity_prediction/main/Experiments/EXPERIMENT_2_TECHNICAL_REPORT.md) - Explainability methods (Grad-CAM, MPM, LIME) and consistency comparison
@@ -126,7 +126,26 @@ uv run python -m Image_Authenticity_prediction descriptive-qa --bin-strategy bot
 uv run python -m Image_Authenticity_prediction noise-ceiling --n-splits 20
 ```
 
-SLURM submission scripts for the DIPSEN HPC cluster live in [`scripts/slurm/`](scripts/slurm/), and figure/telemetry scripts live in [`scripts/python/`](scripts/python/).
+### Reproducing Paper Figures & Tables
+
+All quantitative manuscript results are stored as tidy Parquet tables under [`Outputs/paper/data/`](Outputs/paper/data/) (ADR-0006), allowing all non-image figures and all LaTeX tables to be regenerated locally without model checkpoints or raw participant files:
+
+```bash
+# Generate all manuscript LaTeX tables into Outputs/paper/tables/
+uv run python scripts/python/tables/generate_paper_tables.py
+
+# Regenerate quantitative paper figures into Outputs/paper/figures/
+uv run python scripts/python/figures/generate_experiment_two_pipeline_image.py
+uv run python scripts/python/figures/plot_auth_quality.py
+uv run python scripts/python/figures/generate_exp1_exp3_performance_figure.py
+uv run python scripts/python/figures/generate_within_arch_profile_figure.py
+uv run python scripts/python/figures/generate_across_arch_similarity_figure.py --paper-only
+uv run python scripts/python/figures/generate_removed_vs_kept_hist_figure.py
+```
+
+Image-overlay figures (Figures 6, 7, A.2, A.3, A.7, A.8) read raw AIGCIQA2023 images and Experiment 2/3 `.npy` attribution maps on compute hosts where the dataset is mounted (`scripts/python/figures/`).
+
+SLURM submission scripts for the DIPSEN HPC cluster live in [`scripts/slurm/`](scripts/slurm/), and Python scripts are organized under [`scripts/python/`](scripts/python/) (`data/`, `tables/`, and `figures/`).
 
 ### Python API
 

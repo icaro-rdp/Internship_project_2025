@@ -30,6 +30,14 @@ _Avoid_: Model stability, seed variance, run repeatability
 The estimated upper bound on observable model–human correlation ($r_{\max} \approx \sqrt{r_{\text{human}} \cdot r_{\text{model}}}$) integrating measurement noise from both human observers and model instantiations.
 _Avoid_: Total ceiling, joint noise limit, adjusted correlation
 
+**Inter-Rater Disagreement ($A_{\mathrm{sd},z}$)**:
+The per-image standard deviation of participant-level $z$-scored authenticity ratings, measuring observer consensus across raters independently of individual scale-use differences.
+_Avoid_: Rating spread, participant variance, raw SD
+
+**Paper Results Store**:
+The canonical set of publication-only aggregated tables and metrics retained for manuscript figure and table reproduction, excluding model checkpoints, per-variant heatmaps, and individual rater scores.
+_Avoid_: Results dump, raw cache, artifact archive
+
 ### Dataset & Stimulus Sampling
 
 **Kept Dataset**:

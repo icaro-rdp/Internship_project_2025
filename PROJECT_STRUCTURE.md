@@ -28,22 +28,27 @@ Image_Authenticity_prediction/
 │       ├── participant_02.csv
 │       └── ...
 │
-├── Outputs/                       # 🚫 GITIGNORED - Auto-generated
-│   ├── Experiment_1_variants/    # From experiment_one.py
-│   │   ├── Weights/              # Trained model weights (.pth)
-│   │   ├── Ranking_arrays/       # Feature importance (.npy)
-│   │   ├── Ranking_Plots/        # Importance visualizations
-│   │   ├── Training_Plots/       # Loss curves
-│   │   ├── Training_History/     # Epoch metrics (JSON)
-│   │   └── Test_Results/         # Performance metrics
-│   ├── Experiment_2_variants/    # From experiment_two.py
-│   │   ├── XAI_Maps/
-│   │   │   ├── GradCAM/          # GradCAM saliency maps
-│   │   │   └── Multiscale_Pixel_Masking/  # MPM saliency maps
-│   │   └── Plots/                # Comparison visualizations
-│   └── Experiment_3_ensemble/    # From experiment_three.py (WIP)
-│       ├── Weights/Stacking/     # Ensemble model weights
-│       └── Results/              # Ensemble metrics
+│   ├── Outputs/                       # 🚫 GITIGNORED (except Outputs/paper/{data,figures,tables}/)
+│   │   ├── paper/                     # ✅ Git-synced paper artifacts (ADR-0006)
+│   │   │   ├── data/                  # Tidy Parquet result tables
+│   │   │   ├── figures/               # Reproducible manuscript PDFs
+│   │   │   └── tables/                # Generated booktabs LaTeX tables
+│   │   ├── Experiment_1_variants/     # From experiment_one.py (compute host only)
+│   │   │   ├── Weights/              # Trained model weights (.pth)
+│   │   │   ├── Ranking_arrays/       # Feature importance (.npy)
+│   │   │   ├── Ranking_Plots/        # Importance visualizations
+│   │   │   ├── Training_Plots/       # Loss curves
+│   │   │   ├── Training_History/     # Epoch metrics (JSON)
+│   │   │   └── Test_Results/         # Performance metrics
+│   │   ├── Experiment_2_variants/    # From experiment_two.py (compute host only)
+│   │   │   ├── XAI_Maps/
+│   │   │   │   ├── GradCAM/          # GradCAM attribution maps
+│   │   │   │   ├── Multiscale_Pixel_Masking/  # MPM attribution maps
+│   │   │   │   └── LIME/             # LIME attribution maps & SLIC segments
+│   │   │   └── Plots/                # Comparison visualizations
+│   │   └── Experiment_3_ensemble/    # From experiment_three.py (compute host only)
+│   │       ├── Weights/              # Stacking Ridge coefficients & weights
+│   │       └── Results/              # Ensemble metrics
 │
 └── main/                          # ✅ Core Python package
     ├── __init__.py               # Package initialization
@@ -61,6 +66,7 @@ Image_Authenticity_prediction/
     │   ├── explainability.py    # GradCAM & Multiscale Pixel Masking
     │   ├── logger.py            # Colored console logging
     │   ├── normalization.py     # Data normalization functions
+    │   ├── paper_style.py       # Shared paper plotting styles & Parquet loaders
     │   ├── pruning.py           # Network compression tools
     │   └── visualization.py     # Plotting and visualization
     │
