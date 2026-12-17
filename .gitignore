@@ -19,54 +19,49 @@ wheels/
 *.egg-info/
 .installed.cfg
 *.egg
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
 
 # Jupyter Notebook
-.ipynb_checkpoints
-*/.ipynb_checkpoints/*
+.ipynb_checkpoints/
 
-# Virtual Environment
+# Virtual environments
+.venv/
 venv/
 env/
 ENV/
-.venv/
 
-# IDE specific files
+# OS, IDE, and assistant files
+.DS_Store
 .idea/
 .vscode/
+.github/
 *.swp
 *.swo
 
-#Output directories
+# Output directories (track only curated paper artifacts under Outputs/paper/)
 Outputs/*
 !Outputs/paper/
 Outputs/paper/*
 !Outputs/paper/data/
 !Outputs/paper/figures/
 !Outputs/paper/tables/
-*/main/Experiments/Outputs/*
-Image_Authenticity_prediction/main/Experiments/Outputs
-Outputs/benchmark*.json
-Outputs/benchmark*/
+**/main/Experiments/Outputs/
 scripts/benchmarks/
+tmp_Outputs/
 
-
-#Test 
-# */main/Experiments/test/*
-
-# Model files and datasets
+# Legacy model weights and experiment outputs
 Models/*/Weights
-Models/*/Ranking_arrays
 Models/*/*/Weights
+Models/*/Ranking_arrays
 Models/*/*/Ranking_arrays
-
-# Github Copilot files
-.github/
-
-# Ignore saliency_experiment_outputs by default
 Models/*/saliency_experiment_outputs/*
 Models/*/*/saliency_experiment_outputs/*
-Models/*/*/5_imgs_masking_experiment_outputs/*
 Models/*/5_imgs_masking_experiment_outputs/*
+Models/*/*/5_imgs_masking_experiment_outputs/*
 Models/*/multiscale_masking_outputs_ensemble/*
 
 # Dataset images and large media (ignore images, keep CSV annotations and manifests)
@@ -80,38 +75,29 @@ Models/*/multiscale_masking_outputs_ensemble/*
 **/Datasets/**/*.png
 *.pkl
 *.h5
-old_files
 
 # Individual participant scores (private research data, do not distribute publicly)
 **/Dataset/**/Single_score/
-**/Dataset/**/Single_score/**
 **/Dataset/**/Single_scores/
-**/Dataset/**/Single_scores/**
 
 # AIGCIQA2023 raw data
 Image_Authenticity_prediction/Dataset/AIGCIQA2023/AIGCIQA2023.json
 Image_Authenticity_prediction/Dataset/AIGCIQA2023/DATA/
 
-
 # Logs and temporary files
 *.log
 logs/
 /tmp
-.DS_Store
+old_files
 
 # Local configuration
 .env
 config.ini
 
-# Images
+# Local media, documentation WIP, and paper export folders
 Heatmap_images
 TranSalNet
-
-tmp_Outputs
-
-# Documentations
 /Documentation/wip
-
-# Local export folders
 Image Authenciticy paper/
+Image Authenticity paper/
 paper_figures/
