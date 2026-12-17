@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\begin{tabularx}{\linewidth}{l *{2}{>{\centering\arraybackslash}X}}
+\toprule
+\textbf{Architecture} & \textbf{$R^2$ (mean $\pm$ SD)} & \textbf{min--max} \\
+\midrule
+CLIP ViT-B/16 & $0.607 \pm 0.097$ & $0.297\text{--}0.871$ \\
+VGG16 & $0.597 \pm 0.080$ & $0.269\text{--}0.878$ \\
+VGG19 & $0.563 \pm 0.082$ & $0.305\text{--}0.836$ \\
+Barlow Twins & $0.531 \pm 0.089$ & $0.236\text{--}0.818$ \\
+DenseNet161 & $0.479 \pm 0.079$ & $0.272\text{--}0.768$ \\
+ResNet152 & $0.447 \pm 0.085$ & $0.217\text{--}0.788$ \\
+EfficientNetB3 & $0.434 \pm 0.076$ & $0.198\text{--}0.757$ \\
+\bottomrule
+\end{tabularx}
+\caption{\textbf{LIME surrogate fidelity by architecture.} For each architecture, we report the locality-weighted $R^2$ of the surrogate fit vs. the predictions of the original model, aggregated across all explained images and variants.}
+\label{tab:supmat_lime_r2_by_arch}
+\end{table}

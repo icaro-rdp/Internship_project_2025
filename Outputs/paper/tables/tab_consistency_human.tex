@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{l *{6}{>{\centering\arraybackslash}X}}
+\toprule
+\textbf{Architecture} & \multicolumn{2}{c}{\textbf{Grad-CAM}} & \multicolumn{2}{c}{\textbf{MPM}} & \multicolumn{2}{c}{\textbf{LIME}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+ & Corr. & IoU@15\% & Corr. & IoU@15\% & Corr. & IoU@15\% \\
+\midrule
+CLIP ViT-B/16 & $-0.02$ & $-0.03$ & $\phantom{-}\mathbf{0.21}$\rlap{$^{*}$} & $\phantom{-}\mathbf{0.19}$\rlap{$^{*}$} & $\phantom{-}\mathbf{0.35}$\rlap{$^{*}$} & $\phantom{-}\mathbf{0.17}$\rlap{$^{*}$} \\
+Barlow Twins & $\phantom{-}\mathbf{0.23}$\rlap{$^{*}$} & $\phantom{-}\mathbf{0.15}$ & $-\mathbf{0.20}$\rlap{$^{*}$} & $-\mathbf{0.18}$\rlap{$^{*}$} & $-0.05$ & $\phantom{-}0.08$ \\
+ResNet152 & $\phantom{-}0.01$ & $\phantom{-}\mathbf{0.13}$ & $\phantom{-}0.00$ & $\phantom{-}0.09$ & $\phantom{-}\mathbf{0.21}$\rlap{$^{*}$} & $\phantom{-}\mathbf{0.19}$\rlap{$^{*}$} \\
+DenseNet161 & $\phantom{-}0.07$ & $\phantom{-}0.07$ & $\phantom{-}0.01$ & $-0.04$ & $-0.10$ & $-0.04$ \\
+EfficientNetB3 & $\phantom{-}\mathbf{0.14}$ & $\phantom{-}\mathbf{0.18}$\rlap{$^{*}$} & $\phantom{-}0.07$ & $\phantom{-}0.10$ & $\phantom{-}\mathbf{0.14}$ & $\phantom{-}\mathbf{0.18}$\rlap{$^{*}$} \\
+VGG19 & $\phantom{-}0.05$ & $\phantom{-}0.01$ & $\phantom{-}0.09$ & $\phantom{-}0.02$ & $-0.01$ & $\phantom{-}0.04$ \\
+VGG16 & $\phantom{-}0.08$ & $\phantom{-}0.02$ & $-0.08$ & $-0.06$ & $-0.03$ & $\phantom{-}0.03$ \\
+\bottomrule
+\end{tabularx}
+\caption{\textbf{Experiment 2 - Within-architecture explanation consistency correlates with human authenticity ratings in several architectures.} Pearson correlations across $N=273$ test images between per-image consistency (mean pairwise Pearson $r$ and Top-$15\%$ IoU) and human authenticity MOS. Bold indicates $p < 0.05$ uncorrected; stars (*) indicate survival after BH-FDR correction across the 42 tests reported ($q < 0.05$).}
+\label{tab:consistency_human}
+\end{table}

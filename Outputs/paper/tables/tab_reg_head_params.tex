@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}} l l r}
+\toprule
+\textbf{Architecture} & \textbf{Regression head} & \textbf{\# Reg head params} \\
+\midrule
+CLIP ViT-B/16 & $512 \rightarrow 128 \rightarrow 1$ & 65{,}793 \\
+VGG16 & $4096 \rightarrow 128 \rightarrow 1$ & 524{,}545 \\
+VGG19 & $4096 \rightarrow 128 \rightarrow 1$ & 524{,}545 \\
+EfficientNetB3 & $1536 \rightarrow 512 \rightarrow 128 \rightarrow 1$ & 852{,}737 \\
+ResNet152 & $2048 \rightarrow 512 \rightarrow 128 \rightarrow 1$ & 1{,}114{,}881 \\
+Barlow Twins & $2048 \rightarrow 512 \rightarrow 128 \rightarrow 1$ & 1{,}114{,}881 \\
+DenseNet161 & $2208 \rightarrow 512 \rightarrow 128 \rightarrow 1$ & 1{,}196{,}801 \\
+\bottomrule
+\end{tabular*}
+\caption{\textbf{Regression head architectures and trainable parameter counts.} Each head maps the frozen backbone's output to a scalar authenticity score.}
+\label{tab:app_RegParamCount}
+\end{table}

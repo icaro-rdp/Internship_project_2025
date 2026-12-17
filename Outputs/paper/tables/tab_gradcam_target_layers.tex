@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}} ll}
+\toprule
+\textbf{Architecture} & \textbf{Target Layer} \\
+\midrule
+CLIP ViT-B/16 & \texttt{vision\_model.encoder.layers.11.layer\_norm1} \\
+Barlow Twins & \texttt{features.7.2.conv3} \\
+ResNet152 & \texttt{features.7.2.conv3} \\
+DenseNet161 & \texttt{features.denseblock4.denselayer24.conv2} \\
+EfficientNetB3 & \texttt{features.8.0} \\
+VGG16 & \texttt{features.30} \\
+VGG19 & \texttt{features.36} \\
+\bottomrule
+\end{tabular*}
+\caption{\textbf{Target layers for Grad-CAM attribution.} Module paths of the deepest convolutional layer (or final transformer layer normalization for CLIP) used to extract Grad-CAM maps for each architecture. Note that Barlow Twins relies on non-supervised training implemented over a ResNet-50 backbone.}
+\label{tab:gradcam_target_layers}
+\end{table}

@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{l *{5}{>{\centering\arraybackslash}X}}
+\toprule
+& \multicolumn{3}{c}{\textbf{Prediction metrics}} & \multicolumn{2}{c}{\textbf{Reliability}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+\textbf{Architecture} & \textbf{RMSE} & \textbf{PLCC} & \textbf{SRCC} & \textbf{Model reliability} & \textbf{PLCC Ceiling} \\
+\midrule
+CLIP ViT-B/16 & $\bm{6.02 \pm 0.05}$ & $\bm{0.73 \pm 0.01}$ & $\bm{0.75 \pm 0.01}$ & $\bm{0.98}$ & $\bm{0.81}$ \\
+Barlow Twins & $7.10 \pm 0.11$ & $0.62 \pm 0.01$ & $0.63 \pm 0.01$ & $0.94$ & $0.80$ \\
+DenseNet161 & $7.48 \pm 0.22$ & $0.63 \pm 0.02$ & $0.62 \pm 0.02$ & $0.91$ & $0.78$ \\
+VGG19 & $8.52 \pm 0.36$ & $0.56 \pm 0.03$ & $0.59 \pm 0.03$ & $0.86$ & $0.76$ \\
+VGG16 & $8.62 \pm 0.43$ & $0.54 \pm 0.03$ & $0.57 \pm 0.03$ & $0.86$ & $0.76$ \\
+EfficientNetB3 & $8.82 \pm 0.26$ & $0.50 \pm 0.02$ & $0.51 \pm 0.03$ & $0.86$ & $0.76$ \\
+ResNet152 & $9.85 \pm 0.39$ & $0.51 \pm 0.02$ & $0.53 \pm 0.02$ & $0.92$ & $0.78$ \\
+\bottomrule
+\end{tabularx}
+\caption{\textbf{Experiment 1 - Predictive performance and reliability across architectures.} Mean $\pm$ SD across the 10 random variants. Models were trained to minimize \textrm{MSE}; best performance is in bold. \textrm{PLCC}: Pearson linear correlation coefficient. \textrm{SRCC}: Spearman rank correlation coefficient. Model reliability: mean pairwise Pearson correlation between test-set prediction vectors across variants (45 pairs). \textrm{PLCC} ceiling: estimated upper bound on single-instance correlation with human \textrm{MOS}. \textsc{Barlow Twins} denotes a ResNet-50 backbone trained with the Barlow Twins self-supervised objective (Section~\ref{sec:backbones}).}
+\label{tab:baseline_and_ceiling}
+\end{table}

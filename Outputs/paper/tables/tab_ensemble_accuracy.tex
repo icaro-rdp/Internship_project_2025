@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}} l *{5}{c}}
+\toprule
+& \multicolumn{3}{c}{\textbf{Prediction metrics}} & \multicolumn{2}{c}{\textbf{MPM consistency}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+\textbf{Architecture / Ensemble} & \textbf{RMSE} & \textbf{PLCC} & \textbf{SRCC} & $\bm{r}$ & \textbf{IoU@15\%} \\
+\midrule
+\textbf{Bagging Ensemble} & $5.91 \pm 0.10$ & $0.75 \pm 0.01$ & $0.75 \pm 0.01$ & $0.89 \pm 0.04$ & $0.56 \pm 0.09$ \\
+\textbf{Stacking Ensemble} & $\bm{5.54 \pm 0.10}$ & $\bm{0.77 \pm 0.01}$ & $\bm{0.77 \pm 0.01}$ & $0.82 \pm 0.06$ & $0.50 \pm 0.08$ \\
+\midrule
+CLIP ViT-B/16 & $6.02 \pm 0.05$ & $0.73 \pm 0.01$ & $0.75 \pm 0.01$ & $0.97 \pm 0.02$ & $0.75 \pm 0.11^\dagger$ \\
+Barlow Twins & $7.10 \pm 0.11$ & $0.62 \pm 0.01$ & $0.63 \pm 0.01$ & $0.90 \pm 0.05$ & $0.59 \pm 0.13^\dagger$ \\
+DenseNet161 & $7.48 \pm 0.22$ & $0.63 \pm 0.02$ & $0.62 \pm 0.02$ & $0.88 \pm 0.05$ & $0.55 \pm 0.13^\dagger$ \\
+VGG19 & $8.52 \pm 0.36$ & $0.56 \pm 0.03$ & $0.59 \pm 0.03$ & $0.84 \pm 0.07$ & $0.51 \pm 0.15^\dagger$ \\
+VGG16 & $8.62 \pm 0.43$ & $0.54 \pm 0.03$ & $0.57 \pm 0.03$ & $0.84 \pm 0.07$ & $0.49 \pm 0.14^\dagger$ \\
+EfficientNetB3 & $8.82 \pm 0.26$ & $0.50 \pm 0.02$ & $0.51 \pm 0.03$ & $0.79 \pm 0.08$ & $0.47 \pm 0.14^\dagger$ \\
+ResNet152 & $9.85 \pm 0.39$ & $0.51 \pm 0.02$ & $0.53 \pm 0.02$ & $0.88 \pm 0.05$ & $0.57 \pm 0.13^\dagger$ \\
+\bottomrule
+\end{tabular*}
+\caption{\textbf{Experiment 3 - Multi-architecture ensembles outperform all individual models on the held-out test set.} Mean $\pm$ SD across the 10 variants for predictive metrics (RMSE, PLCC, SRCC). The rightmost columns report within-model / within-ensemble MPM consistency (Pearson $r$ and top-15\% IoU across 45 variant pairs, averaged per image over $273$ test images). $^\dagger$For single-model IoU, SD is across all $12{,}285$ image-pair comparisons rather than across the $273$ per-image means. Bold numerical entries indicate the best value for each prediction metric.}
+\label{tab:ensemble_accuracy}
+\end{table}

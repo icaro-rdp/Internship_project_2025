@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\begin{tabularx}{\linewidth}{l *{2}{>{\centering\arraybackslash}X}}
+\toprule
+\textbf{Architecture} & \textbf{Mean Weight $\pm$ SD} & \textbf{Relative Weight (\%)} \\
+\midrule
+CLIP ViT-B/16 & $+0.39 \pm 0.06$ & $38.5\%$ \\
+Barlow Twins & $+0.21 \pm 0.04$ & $20.7\%$ \\
+DenseNet161 & $+0.17 \pm 0.06$ & $16.5\%$ \\
+VGG19 & $+0.08 \pm 0.10$ & $8.1\%$ \\
+EfficientNetB3 & $+0.07 \pm 0.05$ & $7.2\%$ \\
+ResNet152 & $+0.06 \pm 0.05$ & $5.8\%$ \\
+VGG16 & $+0.03 \pm 0.10$ & $3.0\%$ \\
+\midrule
+Intercept & $-0.17 \pm 2.21$ & --- \\
+\bottomrule
+\end{tabularx}
+\caption{\textbf{Ridge regression meta-learner weights for the Stacking Ensemble.} Mean and standard deviation of learned Level-1 coefficients across the 10 validation splits ($N=136$ each) with regularization parameter $\alpha=1.0$. All architectures have positive mean weights, confirming positive synergy across diverse visual representations.}
+\label{tab:stacking_weights}
+\end{table}
