@@ -15,7 +15,7 @@ The script runs in two stages:
    per-variant results, the summary table (CSV) and a LaTeX table.
 
 Example:
-    uv run scripts/quality_partial_correlation_table.py --device cuda
+    uv run python scripts/python/tables/quality_partial_correlation_table.py --device cuda
 """
 
 import argparse
@@ -47,12 +47,17 @@ from Image_Authenticity_prediction.main.Models import (
 )
 from Image_Authenticity_prediction.main.train import test_model
 from Image_Authenticity_prediction.main.Utils.cleanup import clear_gpu_memory
+from Image_Authenticity_prediction.main.Utils.paper_style import (
+    PAPER_DATA_DIR,
+    PAPER_TABLES_DIR,
+    load_paper_parquet,
+)
 
 logger = logging.getLogger(__name__)
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_WEIGHTS_DIR = REPO_ROOT / "Outputs" / "Experiment_1_variants" / "Weights"
-DEFAULT_OUTPUT_DIR = REPO_ROOT / "Outputs" / "Quality_partial_correlation"
+DEFAULT_OUTPUT_DIR = PAPER_TABLES_DIR
 
 # Table row order: weight-file prefix -> (display name, model class, dataset splits)
 ARCHITECTURES: dict[str, tuple[str, type[nn.Module], dict[str, Dataset]]] = {
@@ -356,6 +361,7 @@ def parse_args() -> argparse.Namespace:
         Parsed arguments namespace.
     """
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--data-dir", type=Path, default=PAPER_DATA_DIR)
     parser.add_argument("--weights-dir", type=Path, default=DEFAULT_WEIGHTS_DIR)
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
     parser.add_argument(
@@ -366,18 +372,41 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--recompute",
         action="store_true",
-        help="Run inference even if cached predictions exist.",
+        help="Run inference even if cached predictions or Parquet exist.",
     )
     parser.add_argument("--alpha", type=float, default=0.05)
     return parser.parse_args()
 
 
 def main() -> None:
-    """Run inference (unless cached) and write the correlation table outputs."""
+    """Render the partial-correlation table from Parquet or cached/fresh inference."""
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     args = parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
+    parquet_path = args.data_dir / "exp1_exp3_partial_correlations.parquet"
     predictions_path = args.output_dir / "predictions.csv"
+
+    if parquet_path.is_file() and not args.recompute:
+        logger.info("Loading summary partial correlations from %s", parquet_path)
+        pq_df = load_paper_parquet(
+            "exp1_exp3_partial_correlations", data_dir=args.data_dir
+        )
+        summary = pq_df.rename(
+            columns={
+                "display_name": "architecture",
+                "r_a_pred_mean": "r_A_pred_mean",
+                "r_a_pred_sd": "r_A_pred_sd",
+                "r_q_pred_mean": "r_Q_pred_mean",
+                "r_q_pred_sd": "r_Q_pred_sd",
+                "partial_r_mean": "partial_mean",
+                "partial_r_sd": "partial_sd",
+            }
+        )
+        latex_path = args.output_dir / "tab_partial_correlations.tex"
+        latex_path.write_text(format_latex_table(summary))
+        logger.info("Summary:\n%s", summary.round(3).to_string(index=False))
+        logger.info("LaTeX table written to %s", latex_path)
+        return
 
     if predictions_path.exists() and not args.recompute:
         logger.info("Loading cached predictions from %s", predictions_path)

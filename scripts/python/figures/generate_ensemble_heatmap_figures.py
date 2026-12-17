@@ -25,14 +25,18 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 # Ensure repository root is on sys.path
-_PROJECT_ROOT = Path(__file__).resolve().parents[2]
+_PROJECT_ROOT = Path(__file__).resolve().parents[3]
 if str(_PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(_PROJECT_ROOT))
 
 from Image_Authenticity_prediction.main.Utils.comparisons import uniform_heatmaps
 from Image_Authenticity_prediction.main.Utils.logger import info
+from Image_Authenticity_prediction.main.Utils.paper_style import (
+    PAPER_FIGURES_DIR,
+    paper_style_context,
+)
 from Image_Authenticity_prediction.main.Utils.visualization import render_overlay_rgb
-from scripts.python.reproduce_agreement_figures import (
+from scripts.python.figures.reproduce_agreement_figures import (
     ANNOTATIONS_FILE,
     MANIFEST_FILE,
     MAPS_ROOT,
@@ -45,7 +49,7 @@ from scripts.python.reproduce_agreement_figures import (
 ENSEMBLE_MAPS_DIR = (
     _PROJECT_ROOT / "Outputs/Experiment_3_ensemble/XAI_Maps/Multiscale_Pixel_Masking"
 )
-DEFAULT_OUTPUT_DIR = _PROJECT_ROOT / "Outputs/paper_figures/ensemble_heatmaps"
+DEFAULT_OUTPUT_DIR = PAPER_FIGURES_DIR / "ensemble_heatmaps"
 ENSEMBLE_MODES: tuple[str, str] = ("bagging", "stacking")
 ENSEMBLE_HEADERS: dict[str, str] = {
     "bagging": "Bagging\nEnsemble",
@@ -774,12 +778,6 @@ def build_arg_parser() -> argparse.ArgumentParser:
 
 def main() -> int:
     """CLI entry point."""
-    plt.rcParams.update(
-        {
-            "font.family": "sans-serif",
-            "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
-        }
-    )
     parser = build_arg_parser()
     args = parser.parse_args()
 
@@ -789,19 +787,20 @@ def main() -> int:
             int(tok.strip()) for tok in args.indices.split(",") if tok.strip()
         ]
 
-    run_ensemble_figure_pipeline(
-        num_figures=args.num_figures,
-        seed=args.seed,
-        indices=parsed_indices,
-        output_dir=args.output_dir,
-        base_maps_dir=args.base_maps_dir,
-        ensemble_maps_dir=args.ensemble_maps_dir,
-        cmap_name=args.cmap,
-        alpha=args.alpha,
-        dpi=args.dpi,
-        custom_name=args.custom_name,
-        show_row_labels=args.show_row_labels,
-    )
+    with paper_style_context(font_size=9.0, hide_top_right_spines=False):
+        run_ensemble_figure_pipeline(
+            num_figures=args.num_figures,
+            seed=args.seed,
+            indices=parsed_indices,
+            output_dir=args.output_dir,
+            base_maps_dir=args.base_maps_dir,
+            ensemble_maps_dir=args.ensemble_maps_dir,
+            cmap_name=args.cmap,
+            alpha=args.alpha,
+            dpi=args.dpi,
+            custom_name=args.custom_name,
+            show_row_labels=args.show_row_labels,
+        )
     return 0
 
 

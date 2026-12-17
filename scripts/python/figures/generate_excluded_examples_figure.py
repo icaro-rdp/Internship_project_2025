@@ -32,13 +32,18 @@ from matplotlib.font_manager import FontProperties
 from matplotlib.text import Text
 from PIL import Image
 
+from Image_Authenticity_prediction.main.Utils.paper_style import (
+    PAPER_FIGURES_DIR,
+    get_paper_rcparams,
+)
+
 logger = logging.getLogger(__name__)
 
-_PROJECT_ROOT = Path(__file__).resolve().parents[2]
+_PROJECT_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_DATASET_DIR = (
     _PROJECT_ROOT / "Image_Authenticity_prediction" / "Dataset" / "AIGCIQA2023"
 )
-DEFAULT_OUTPUT_DIR = _PROJECT_ROOT / "Outputs" / "paper_figures" / "excluded_examples"
+DEFAULT_OUTPUT_DIR = PAPER_FIGURES_DIR
 DEFAULT_FILE_STEM = "excluded_dataset_examples"
 
 RULE1_CHALLENGES: tuple[str, ...] = (
@@ -599,17 +604,7 @@ def render_booktabs_figure(
     output_pdf.parent.mkdir(parents=True, exist_ok=True)
     output_png.parent.mkdir(parents=True, exist_ok=True)
 
-    plt.rcParams.update(
-        {
-            "font.family": "serif",
-            "font.serif": ["STIX Two Text", "STIXGeneral", "DejaVu Serif"],
-            "figure.facecolor": "white",
-            "axes.facecolor": "white",
-            "pdf.fonttype": 42,
-            "ps.fonttype": 42,
-        }
-    )
-
+    plt.rcParams.update(get_paper_rcparams(serif=True, hide_top_right_spines=False))
     columns = _group_examples_by_rule(examples)
     n_cols = len(columns)
 

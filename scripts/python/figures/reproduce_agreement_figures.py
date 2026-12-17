@@ -21,12 +21,16 @@ import pandas as pd
 from matplotlib.gridspec import GridSpec
 
 # Ensure repository root is on sys.path
-_PROJECT_ROOT = Path(__file__).resolve().parents[2]
+_PROJECT_ROOT = Path(__file__).resolve().parents[3]
 if str(_PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(_PROJECT_ROOT))
 
 from Image_Authenticity_prediction.main.Utils.comparisons import uniform_heatmaps
 from Image_Authenticity_prediction.main.Utils.logger import error, info, warn
+from Image_Authenticity_prediction.main.Utils.paper_style import (
+    PAPER_FIGURES_DIR,
+    paper_style_context,
+)
 from Image_Authenticity_prediction.main.Utils.visualization import (
     denormalize_image,
     render_overlay_rgb,
@@ -34,7 +38,7 @@ from Image_Authenticity_prediction.main.Utils.visualization import (
 
 # Fixed paths
 MAPS_ROOT = _PROJECT_ROOT / "Outputs/Experiment_2_variants/XAI_Maps"
-PLOTS_DIR = _PROJECT_ROOT / "Outputs/Experiment_2_variants/Plots/agreement_figures"
+PLOTS_DIR = PAPER_FIGURES_DIR / "agreement_figures"
 MANIFEST_FILE = MAPS_ROOT / "test_samples_manifest.json"
 ANNOTATIONS_FILE = (
     _PROJECT_ROOT
@@ -695,12 +699,6 @@ def build_arg_parser() -> argparse.ArgumentParser:
 
 def main() -> int:
     """Main CLI entry point."""
-    plt.rcParams.update(
-        {
-            "font.family": "sans-serif",
-            "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
-        }
-    )
     parser = build_arg_parser()
     args = parser.parse_args()
 
@@ -711,21 +709,22 @@ def main() -> int:
     )
     methods = list(dict.fromkeys(methods_req))
 
-    for method in methods:
-        info("Processing Across-Architecture Agreement for %s", method.upper())
-        try:
-            run_agreement_pipeline(
-                method=method,
-                top_k=args.top_k,
-                max_samples=args.max_samples,
-                output_dir=args.output_dir,
-                models=args.models,
-                cmap_name=args.cmap,
-                alpha=args.alpha,
-                dpi=args.dpi,
-            )
-        except (FileNotFoundError, ValueError, OSError) as e:
-            error("[%s] Pipeline failed: %s", method, e)
+    with paper_style_context(font_size=9.0, hide_top_right_spines=False):
+        for method in methods:
+            info("Processing Across-Architecture Agreement for %s", method.upper())
+            try:
+                run_agreement_pipeline(
+                    method=method,
+                    top_k=args.top_k,
+                    max_samples=args.max_samples,
+                    output_dir=args.output_dir,
+                    models=args.models,
+                    cmap_name=args.cmap,
+                    alpha=args.alpha,
+                    dpi=args.dpi,
+                )
+            except (FileNotFoundError, ValueError, OSError) as e:
+                error("[%s] Pipeline failed: %s", method, e)
 
     return 0
 
