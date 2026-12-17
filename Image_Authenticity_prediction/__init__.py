@@ -20,5 +20,5 @@ Usage:
 For more information, see README.md or SETUP_GUIDE.md
 """
 
-__version__ = "2.0.0"
+__version__ = "2.1.0"
 __author__ = "Icaro Redepaolini"

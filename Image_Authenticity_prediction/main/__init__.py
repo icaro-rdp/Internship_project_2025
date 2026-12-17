@@ -10,7 +10,7 @@ first access and then cached in the module globals.
 from importlib import import_module
 from typing import Any, List
 
-__version__ = "2.0.0"
+__version__ = "2.1.0"
 
 _SUBMODULES = {
     "data": "data",

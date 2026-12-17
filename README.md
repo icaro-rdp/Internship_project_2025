@@ -232,5 +232,5 @@ Academic research project. Contact authors for usage permissions.
 
 **Author**: Icaro Re Depaolini  
 **Institution**: CiMEC, University of Trento  
-**Version**: v2.0.0  
+**Version**: v2.1.0  
 **Last Updated**: Dec 2026
