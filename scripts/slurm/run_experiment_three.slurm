@@ -3,6 +3,7 @@
 #SBATCH --output=logs/%x_%j.out
 #SBATCH --error=logs/%x_%j.err
 #SBATCH --partition=all-compute-gpu
+#SBATCH --ntasks=1
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=32G
@@ -11,7 +12,8 @@
 # SLURM batch script for Experiment 3 (Variant-Aligned Bagging & Stacking Ensembles + XAI).
 # Evaluates 10 variant-aligned ensembles across 7 architectures, fits leakage-free
 # validation meta-learners, and generates per-variant and prototype MPM heatmaps.
-# Custom CLI arguments can be passed via `sbatch run_experiment_three.slurm <args>`.
+# Prepare beforehand on login node: `mkdir -p logs`, `.venv`, dataset, and Exp 1 weights.
+# Custom CLI arguments can be passed via `sbatch scripts/slurm/run_experiment_three.slurm <args>`.
 
 set -euo pipefail
 
@@ -58,9 +60,14 @@ export NUMEXPR_NUM_THREADS=${SLURM_CPUS_PER_TASK:-1}
 source "$SLURM_SUBMIT_DIR/.venv/bin/activate"
 
 # --- 4. Stage Dataset to local NVMe /scratch ---
-mkdir -p "$SCRATCH/Dataset"
-echo "Staging dataset to /scratch..."
-cp -a "$SLURM_SUBMIT_DIR/Image_Authenticity_prediction/Dataset/AIGCIQA2023" "$SCRATCH/Dataset/"
+DATA_SRC="${DATA_DIR:-$SLURM_SUBMIT_DIR/Image_Authenticity_prediction/Dataset/AIGCIQA2023}"
+if [ ! -d "$DATA_SRC" ]; then
+    echo "Input not found: $DATA_SRC (prepare it on the login node)" >&2
+    exit 2
+fi
+mkdir -p "$SCRATCH/Dataset/AIGCIQA2023"
+echo "Staging dataset to $SCRATCH/Dataset/AIGCIQA2023..."
+cp -a "$DATA_SRC/." "$SCRATCH/Dataset/AIGCIQA2023/"
 export DATASET_ROOT="$SCRATCH"
 
 cd "$SLURM_SUBMIT_DIR"

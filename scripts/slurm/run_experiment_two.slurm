@@ -3,6 +3,7 @@
 #SBATCH --output=logs/%x_%j.out
 #SBATCH --error=logs/%x_%j.err
 #SBATCH --partition=all-compute-gpu
+#SBATCH --ntasks=1
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=32G
@@ -10,6 +11,7 @@
 
 # SLURM batch script for Experiment 2 (Explainability Map Generation & Comparison).
 # Pattern: stage input & existing maps to /scratch -> run on NVMe -> copy output home -> automatic cleanup.
+# Prepare beforehand on login node: `mkdir -p logs`, `.venv`, dataset, and cached weights.
 # Custom CLI arguments can be passed via `sbatch scripts/slurm/run_experiment_two.slurm <args>`.
 
 set -euo pipefail
@@ -39,7 +41,7 @@ echo "Job ID:          $SLURM_JOB_ID"
 echo "Node:            $(hostname)"
 echo "CPUs allocated:  $SLURM_CPUS_PER_TASK"
 echo "GPU allocated:   ${CUDA_VISIBLE_DEVICES:-<unset>}"
-nvidia-smi -L
+nvidia-smi -L || true
 echo "=========================================================="
 
 # --- 1. Environment modules & thread pinning ---
